@@ -4,6 +4,10 @@
 //
 // Every answer is assembled from data that already exists in
 // site-content, so there is one source of truth.
+//
+// To add a question, add one { q, a } entry below: the page, the FAQ
+// data and /llms.txt all pick it up. Notes on the search tools are in
+// README.md, "Search (SEO) and AI search"; names and keywords are in seo.ts.
 import { about, contact, identity, services, skills } from "./site-content";
 
 export const FAQS: { q: string; a: string }[] = [

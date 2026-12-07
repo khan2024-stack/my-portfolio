@@ -2,6 +2,11 @@
 // SEARCH (SEO)
 // One place for everything search engines read: the name and its
 // spellings, the search phrases, and the shared page metadata.
+//
+// Notes on the search tools (Search Console, Bing Webmaster Tools, the
+// validators) and how to test are in README.md, "Search (SEO) and AI
+// search". Related files: faqs.ts, ../sitemap.ts, ../robots.ts and
+// ../llms.txt/route.ts.
 // ══════════════════════════════════════════════════════════════════════
 
 import type { Metadata } from "next";
