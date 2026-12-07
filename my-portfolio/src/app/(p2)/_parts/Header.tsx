@@ -91,7 +91,6 @@ export default function P2Header() {
         <Link className="p2-logo" href="/">
           <span className="p2-logo__mark" aria-hidden="true">
             {identity.shortName.charAt(0)}
-            <i>.</i>
           </span>
           <span className="p2-logo__txt">
             <b>{identity.fullName}</b>

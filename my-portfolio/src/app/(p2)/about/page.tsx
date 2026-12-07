@@ -1,17 +1,11 @@
 import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
 import { PERSON_ID, pageMeta } from "@/app/portfolio-content/seo";
 import { SITE_URL } from "@/app/portfolio-content/site-url";
-
 import exhibition from "@/assets/exhibition-2019.jpg";
-import { stats } from "@/app/portfolio-content/site-content";
-import PageIntro from "../_parts/PageIntro";
-import Ticker from "../_parts/Ticker";
-import {
-  AboutBlock,
-  AchievementsBlock,
-  CtaBand,
-  StrengthsBlock,
-} from "../_parts/Sections";
+import { about, awards, contact, education, identity } from "@/app/portfolio-content/site-content";
+import { CtaEnd, ICON, PageHead, SecHead, SkillsGrid, StatsBar, Svg } from "../_parts/light/kit";
 
 export const metadata: Metadata = {
   ...pageMeta({
@@ -22,19 +16,27 @@ export const metadata: Metadata = {
   }),
 };
 
-const ticker = ["Full-Stack", "Django", "FastAPI", "Node.js", "PostgreSQL", "React", "Next.js", "AI & Voice"];
+/* Quick facts: the same values the old About block showed, minus the
+   personal phone line (WhatsApp is the public number). */
+const FACTS = [
+  { label: "Based in", value: identity.location },
+  { label: "Works", value: "Remote, for clients in the UAE, UK and USA" },
+  { label: "Languages", value: about.facts.find((f) => f.label === "Languages")?.value ?? "" },
+  { label: "Freelance", value: "Available for freelance projects" },
+  { label: "Email", value: contact.inbox, href: `mailto:${contact.inbox}` },
+];
+
+const AWARD_ICONS = [ICON.medal, ICON.trophy];
+const EDU_ICONS = [ICON.grade, ICON.grade, ICON.code, ICON.code];
 
 /**
- * About — the reference's About page runs seven blocks in this order:
- * header, banner, ticker, the three-column about block, achievements,
- * strengths, then a black closing CTA that leads into the footer.
- * This had only the first four; the last three were missing entirely,
- * which is why it read as a much shorter page than theirs.
+ * About, light design (2026-12-07): heading with the exhibition photo,
+ * the figures bar, the full story beside quick facts, education and
+ * recognition, skills, closing line.
  */
 export default function P2About() {
   return (
-    <>
-      {/* Marks this page as the profile of the person the site is about. */}
+    <div className="lx">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -46,43 +48,76 @@ export default function P2About() {
           }),
         }}
       />
-      <PageIntro
-        eyebrow="About"
-        title="One engineer, end to end"
-        /* Not identity.intro — it opens "End to end since 2017", which
-           would echo the title word for word right underneath it. */
-        lede="Who I am, how I work, and what I’ve shipped — with the dates to back it up."
-        cta={{ label: "See the work", href: "/work" }}
-        image={{
-          src: exhibition,
-          alt: "Certificate presentation at a project exhibition, 12 November 2019",
-          label: "1st position",
-          caption: "University of Qurtuba project exhibition · 12 November 2019",
-        }}
-        /* The same figures the home page shows, from `stats`. */
-        facts={[
-          { value: `${stats[0]!.value}${stats[0]!.unit}`, label: stats[0]!.label },
-          { value: `${stats[1]!.value}${stats[1]!.unit}`, label: stats[1]!.label },
-          { value: "Gold medalist", label: "Master’s in Computer Science" },
+      <PageHead
+        eb="About"
+        title="One engineer,"
+        grey="end to end."
+        lede="Full-stack engineer in Peshawar, in production since 2017. I build online stores, AI voice agents and the automation behind them for clients in the UAE, UK and USA."
+        actions={[
+          { label: "Start a project", href: "/contact" },
+          { label: "View resume", href: "/resume", ghost: true },
         ]}
+        aside={
+          <figure className="lx-photo">
+            <Image src={exhibition} alt="Certificate presentation at a project exhibition, 12 November 2019" placeholder="blur" priority sizes="(max-width: 1000px) 100vw, 560px" />
+            <figcaption><b>1st position</b><span>University of Qurtuba project exhibition · 12 November 2019</span></figcaption>
+          </figure>
+        }
       />
-      <Ticker items={ticker} />
-
-      {/* This IS the full About page, so the button points onward to
-          Contact rather than back to itself. */}
-      <section className="p2-sec" id="about">
-        <AboutBlock cta={{ label: "Start a project", href: "/contact" }} />
+      <section className="lx-wrap lx-after-ph">
+        <StatsBar extra={{ value: "Gold", label: "Gold medalist", sub: "Master’s in Computer Science" }} />
       </section>
 
-      <section className="p2-sec p2-sec--tint">
-        <AchievementsBlock />
+      <section className="lx-sec lx-wrap">
+        <SecHead eb="My story" title="From a Peshawar bootcamp to AI voice agents" text="How the work built up, year by year." />
+        <div className="lx-tile lx-story">
+          <div className="lx-story__txt">
+            {about.paragraphs.map((p, i) => (
+              <p key={i} className={i === 0 ? "is-lead" : undefined} dangerouslySetInnerHTML={{ __html: p }} />
+            ))}
+          </div>
+          <aside className="lx-story__facts">
+            <h3>Quick facts</h3>
+            <dl className="lx-rows">
+              {FACTS.map((f) => (
+                <div key={f.label}><dt>{f.label}</dt><dd>{f.href ? <a href={f.href}>{f.value}</a> : f.value}</dd></div>
+              ))}
+            </dl>
+            <Link className="lx-btn" href="/contact">Get in touch</Link>
+          </aside>
+        </div>
       </section>
 
-      <section className="p2-sec">
-        <StrengthsBlock />
+      <section className="lx-sec lx-wrap">
+        <SecHead eb="Education & recognition" title="The record behind the work" href="/resume" cta="Full resume" />
+        <div className="lx-two">
+          <div className="lx-tile lx-list">
+            <h3>Recognition</h3>
+            {awards.map((a, i) => (
+              <div key={a.title} className="lx-rw">
+                <span className="lx-ic"><Svg d={AWARD_ICONS[i % 2]} /></span>
+                <div><b>{a.title}</b><span>{a.detail}</span></div>
+              </div>
+            ))}
+          </div>
+          <div className="lx-tile lx-list">
+            <h3>Education</h3>
+            {education.map((e, i) => (
+              <div key={e.title} className="lx-rw">
+                <span className="lx-ic"><Svg d={EDU_ICONS[i % 4]} /></span>
+                <div><b>{e.title}</b><span>{e.org}</span><small className="lx-rw__when">{e.period}</small></div>
+              </div>
+            ))}
+          </div>
+        </div>
       </section>
 
-      <CtaBand />
-    </>
+      <section className="lx-sec lx-wrap">
+        <SecHead eb="Skills" title="What I work with" text="Tools I use in production, every one of them on a shipped project." />
+        <SkillsGrid />
+      </section>
+
+      <CtaEnd />
+    </div>
   );
 }

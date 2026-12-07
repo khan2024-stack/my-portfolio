@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
+import type { IconType } from "react-icons";
+import { FiArrowUpRight, FiMail } from "react-icons/fi";
+import { FaLinkedinIn, FaWhatsapp } from "react-icons/fa";
+import { FaXTwitter } from "react-icons/fa6";
 import { pageMeta } from "@/app/portfolio-content/seo";
 import { FAQS } from "@/app/portfolio-content/faqs";
-import { contact, sections, services, skills } from "@/app/portfolio-content/site-content";
-import Faq from "../_parts/Faq";
-import ContactLayout from "../_parts/ContactLayout";
-import PageIntro from "../_parts/PageIntro";
-import Ticker from "../_parts/Ticker";
-import { CtaBand } from "../_parts/Sections";
+import { contact, socials } from "@/app/portfolio-content/site-content";
+import { waHref } from "../_parts/GetInTouch";
+import { ContactPanel, FaqList, PageHead, SecHead } from "../_parts/light/kit";
 
 export const metadata: Metadata = {
   ...pageMeta({
@@ -17,22 +18,27 @@ export const metadata: Metadata = {
   }),
 };
 
-const ticker = [...services.map((s) => s.title), ...skills.map((s) => s.group)];
+const SOCIAL_ICON: Record<string, IconType> = { LinkedIn: FaLinkedinIn, X: FaXTwitter };
 
 /**
- * Contact — their page runs: banner · ticker · LET'S TALK (a contact
- * form) · GET IN TOUCH (detail rows + map) · FAQs · closing CTA. This
- * had only the first two plus the cards.
- *
- * The LET'S TALK form is deliberately not reproduced. Form wiring is
- * outside the scope you set for this layout, and a second, non-submitting
- * copy of the form that lives on layout 1 would silently swallow real
- * enquiries. The LET'S TALK slot carries the contact cards instead, and
- * every route out of this page is a live mailto, tel, or WhatsApp link.
+ * Contact, light design (2026-12-07): heading, the working form first,
+ * then the other ways to reach me as icon cards, then FAQs.
  */
 export default function P2Contact() {
+  const ways: { label: string; value: string; href: string; note: string; icon: IconType; external?: boolean }[] = [
+    { label: "Email", value: contact.inbox, href: `mailto:${contact.inbox}`, note: "Write to me", icon: FiMail },
+    { label: "WhatsApp", value: contact.whatsapp.display, href: waHref, note: "Message me", icon: FaWhatsapp, external: true },
+    ...socials.map((s) => ({
+      label: s.label,
+      value: s.href.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, ""),
+      href: s.href,
+      note: "Open profile",
+      icon: SOCIAL_ICON[s.label] ?? FiArrowUpRight,
+      external: true,
+    })),
+  ];
   return (
-    <>
+    <div className="lx">
       {/* The questions and answers, in the form search engines and AI
           assistants read. Same list as the FAQ block below. */}
       <script
@@ -49,26 +55,40 @@ export default function P2Contact() {
           }),
         }}
       />
-      <PageIntro
-        eyebrow="Contact"
-        title={sections.contact.title}
+      <PageHead
+        eb="Contact"
+        title="Tell me what"
+        grey="you’re building."
         lede={contact.body}
       />
-      <Ticker items={ticker} />
 
-      <section className="p2-sec" id="contact">
-        <ContactLayout />
+      <section className="lx-wrap lx-after-ph" id="contact">
+        <ContactPanel title="Send me the details" compact />
       </section>
 
-      {/* ── FAQs ── */}
-      <section className="p2-sec">
-        <Faq />
+      <section className="lx-sec lx-wrap">
+        <SecHead eb="Other ways" title="Prefer to reach me directly?" text="Email, WhatsApp or a message on social. Every one comes straight to me." />
+        <div className="lx-ways">
+          {ways.map((w) => {
+            const Icon = w.icon;
+            return (
+              <a key={w.label} className="lx-tile lx-way" href={w.href} aria-label={`${w.label}: ${w.value}`} {...(w.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
+                <div className="lx-way__top">
+                  <span className="lx-way__ic" aria-hidden="true"><Icon /></span>
+                  <span className="lx-way__go" aria-hidden="true"><FiArrowUpRight /></span>
+                </div>
+                <span className="lx-eb">{w.label}</span>
+                <b>{w.value}</b>
+                <span className="lx-way__note">{w.note}</span>
+              </a>
+            );
+          })}
+        </div>
       </section>
 
-      <CtaBand
-        title="Tell me what you’re building"
-        cta={{ label: "Send an email", href: `mailto:${contact.inbox}` }}
-      />
-    </>
+      <section className="lx-sec lx-wrap">
+        <FaqList />
+      </section>
+    </div>
   );
 }

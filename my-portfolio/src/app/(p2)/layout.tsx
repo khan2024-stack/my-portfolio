@@ -26,6 +26,7 @@ import "../globals.css";
 import "./p2.css";
 import "./theme-pro.css";   // the pro design system (2026-11-15); remove this line to go back
 import "./theme-pop.css";   // colour, type and spacing lift (2026-11-17); remove this line to go back
+import "./theme-light.css"; // light black-and-white design (2026-12-07); remove this line to go back
 
 /* Their pair, confirmed on the rendered page: Space Grotesk carries
    every heading at weight 500 (medium, not bold — the H1 computed

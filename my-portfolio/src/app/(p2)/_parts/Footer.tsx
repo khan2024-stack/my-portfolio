@@ -12,7 +12,6 @@ export default function P2Footer() {
         <Link className="p2-logo p2-logo--light" href="/">
           <span className="p2-logo__mark" aria-hidden="true">
             {identity.shortName.charAt(0)}
-            <i>.</i>
           </span>
           <span className="p2-logo__txt">
             <b>{identity.fullName}</b>
