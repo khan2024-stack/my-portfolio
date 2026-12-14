@@ -511,7 +511,7 @@ export const earlierWork: { title: string; category: string; body: string; href?
     body: "Built around filtering by colour and size, with cart, wishlist, order management, payments and email notifications behind a full admin panel.",
   },
   {
-    title: "PSD-to-Production Storefront",
+    title: "PSD to Production Storefront",
     category: "E-commerce storefront · Design to code",
     body: "A custom PSD taken to a responsive frontend in hand-written HTML and CSS, then connected to a custom backend for products, cart and authentication.",
   },

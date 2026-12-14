@@ -9,12 +9,22 @@ import { contact } from "@/app/portfolio-content/site-content";
 import { projectPages } from "@/app/portfolio-content/project-pages";
 import { PERSON_ID, breadcrumbJsonLd, pageMeta } from "@/app/portfolio-content/seo";
 import { SITE_URL } from "@/app/portfolio-content/site-url";
+import { ICON, Svg } from "../../_parts/light/kit";
 import "./project-page.css";
 
 /* These pages carry the look of the selling images, not the site's own
    headings, so each project reads as its own piece of work. */
 const display = localFont({ src: "../../../../assets/fonts/bricolage-grotesque.woff2", variable: "--pj-display", weight: "500 700", display: "swap" });
 const serif = localFont({ src: "../../../../assets/fonts/instrument-serif-italic.woff2", variable: "--pj-serif", weight: "400", style: "italic", display: "swap" });
+
+/* Closing card on every project page (the "next project" link was removed,
+   owner, 2026-12-14). Same promises as the process steps on Services. */
+const NEXT_STEPS = [
+  { icon: ICON.chat, title: "We talk", text: "What you need, and what you already have." },
+  { icon: ICON.pen, title: "You get a plan", text: "A clear scope and a fixed timeline before any code." },
+  { icon: ICON.layout, title: "You see it grow", text: "Weekly updates you can open and click." },
+  { icon: ICON.rocket, title: "We launch", text: "With support while everything settles." },
+];
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -60,10 +70,8 @@ function projectJsonLd(p: (typeof projectPages)[number]) {
 
 export default async function ProjectPage({ params }: Props) {
   const { slug } = await params;
-  const index = projectPages.findIndex((x) => x.slug === slug);
-  if (index < 0) notFound();
-  const p = projectPages[index];
-  const next = projectPages[(index + 1) % projectPages.length];
+  const p = projectPages.find((x) => x.slug === slug);
+  if (!p) notFound();
   const c = p.colors;
 
   const whatsapp = `https://wa.me/${contact.whatsapp.digits}?text=${encodeURIComponent(
@@ -185,15 +193,20 @@ export default async function ProjectPage({ params }: Props) {
           </a>
           {p.price?.small ? <small>{p.price.small}</small> : null}
         </section>
-        <Link className="pjc-next" href={`/work/${next.slug}`}>
-          <span className="pjc-next__t">
-            <span>Next project</span>
-            <b>
-              {next.name} <span aria-hidden="true">&#8594;</span>
-            </b>
-          </span>
-          <Image src={next.images.open} alt="" sizes="(max-width: 900px) 90vw, 560px" />
-        </Link>
+        <section className="pjc-steps">
+          <h2>What happens next</h2>
+          <ul>
+            {NEXT_STEPS.map((s) => (
+              <li key={s.title}>
+                <span className="pjc-steps__ic"><Svg d={s.icon} size={18} /></span>
+                <div>
+                  <h3>{s.title}</h3>
+                  <p>{s.text}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
       </div>
     </article>
   );

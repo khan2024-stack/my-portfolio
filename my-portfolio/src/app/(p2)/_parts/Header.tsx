@@ -27,13 +27,14 @@ export default function P2Header() {
 
   useEffect(() => {
     if (!open) return;
-    document.body.style.overflow = "hidden";
+    /* On <html>: on <body> it would stop the sticky header from sticking. */
+    document.documentElement.style.overflow = "hidden";
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") setOpen(false);
     };
     window.addEventListener("keydown", onKey);
     return () => {
-      document.body.style.overflow = "";
+      document.documentElement.style.overflow = "";
       window.removeEventListener("keydown", onKey);
     };
   }, [open]);
@@ -65,11 +66,13 @@ export default function P2Header() {
       // Hide the floating chat button while the contact form is on screen
       // (it has its own WhatsApp button, and on phones the float would sit
       // on top of "Send message").
-      const panel = document.querySelector(".p2-reach__panel");
+      const panel = document.querySelector(".p2-form");
       const r = panel?.getBoundingClientRect();
       el.toggleAttribute(
         "data-form-visible",
-        !!r && r.top < window.innerHeight && r.bottom > 0,
+        (!!r && r.top < window.innerHeight && r.bottom > 0) ||
+          /* …and at the very end, where it would cover the footer links. */
+          (max > 0 && max - el.scrollTop < 140),
       );
     };
     const onScroll = () => {
@@ -86,6 +89,7 @@ export default function P2Header() {
   }, [path]);
 
   return (
+    <>
     <header className="p2-hdr">
       <div className="p2-bar">
         <Link className="p2-logo" href="/">
@@ -133,7 +137,11 @@ export default function P2Header() {
           <span />
         </button>
       </div>
+    </header>
 
+      {/* Outside the header on purpose: the header is blurred, and a blurred
+          parent traps fixed children inside itself (the menu opened only
+          inside the 76px bar until 2026-12-14). */}
       <div
         className={`p2-mscrim${open ? " is-on" : ""}`}
         onClick={() => setOpen(false)}
@@ -167,6 +175,7 @@ export default function P2Header() {
               <Link
                 key={l.href}
                 href={l.href}
+                onClick={() => setOpen(false)}
                 className={on ? "is-on" : undefined}
                 aria-current={on ? "page" : undefined}
                 tabIndex={open ? 0 : -1}
@@ -182,6 +191,7 @@ export default function P2Header() {
           <Link
             className="p2-mmenu__cta"
             href="/contact"
+            onClick={() => setOpen(false)}
             tabIndex={open ? 0 : -1}
           >
             Let&rsquo;s talk &#8599;
@@ -212,6 +222,6 @@ export default function P2Header() {
           </div>
         </div>
       </div>
-    </header>
+    </>
   );
 }

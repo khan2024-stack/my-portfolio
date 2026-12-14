@@ -8,49 +8,42 @@
 import type { StaticImageData } from "next/image";
 
 import zushap from "@/assets/builds/zushap.jpg";
-import zushapOpen from "@/assets/builds/cut/zushap.webp";
 import zushapTop from "@/assets/builds/case/zushap-top.webp";
 import zushapTopM from "@/assets/builds/case/zushap-topm.webp";
 import zushapDesktop from "@/assets/builds/case/zushap-desktop.jpg";
 import zushapTablet from "@/assets/builds/case/zushap-tablet.jpg";
 import zushapPhone from "@/assets/builds/case/zushap-phone.jpg";
 import sara from "@/assets/builds/sara.jpg";
-import saraOpen from "@/assets/builds/cut/sara.webp";
 import saraTop from "@/assets/builds/case/sara-top.webp";
 import saraTopM from "@/assets/builds/case/sara-topm.webp";
 import saraDesktop from "@/assets/builds/case/sara-desktop.jpg";
 import saraTablet from "@/assets/builds/case/sara-tablet.jpg";
 import saraPhone from "@/assets/builds/case/sara-phone.jpg";
 import madleen from "@/assets/builds/madleen.jpg";
-import madleenOpen from "@/assets/builds/cut/madleen.webp";
 import madleenTop from "@/assets/builds/case/madleen-top.webp";
 import madleenTopM from "@/assets/builds/case/madleen-topm.webp";
 import madleenDesktop from "@/assets/builds/case/madleen-desktop.jpg";
 import madleenTablet from "@/assets/builds/case/madleen-tablet.jpg";
 import madleenPhone from "@/assets/builds/case/madleen-phone.jpg";
 import fenzacci from "@/assets/builds/fenzacci.jpg";
-import fenzacciOpen from "@/assets/builds/cut/fenzacci.webp";
 import fenzacciTop from "@/assets/builds/case/fenzacci-top.webp";
 import fenzacciTopM from "@/assets/builds/case/fenzacci-topm.webp";
 import fenzacciDesktop from "@/assets/builds/case/fenzacci-desktop.jpg";
 import fenzacciTablet from "@/assets/builds/case/fenzacci-tablet.jpg";
 import fenzacciPhone from "@/assets/builds/case/fenzacci-phone.jpg";
 import vinwear from "@/assets/builds/vinwear.jpg";
-import vinwearOpen from "@/assets/builds/cut/vinwear.webp";
 import vinwearTop from "@/assets/builds/case/vinwear-top.webp";
 import vinwearTopM from "@/assets/builds/case/vinwear-topm.webp";
 import vinwearDesktop from "@/assets/builds/case/vinwear-desktop.jpg";
 import vinwearTablet from "@/assets/builds/case/vinwear-tablet.jpg";
 import vinwearPhone from "@/assets/builds/case/vinwear-phone.jpg";
 import duomada from "@/assets/builds/duomada.jpg";
-import duomadaOpen from "@/assets/builds/cut/duomada.webp";
 import duomadaTop from "@/assets/builds/case/duomada-top.webp";
 import duomadaTopM from "@/assets/builds/case/duomada-topm.webp";
 import duomadaDesktop from "@/assets/builds/case/duomada-desktop.jpg";
 import duomadaTablet from "@/assets/builds/case/duomada-tablet.jpg";
 import duomadaPhone from "@/assets/builds/case/duomada-phone.jpg";
 import uktop from "@/assets/builds/uktop.jpg";
-import uktopOpen from "@/assets/builds/cut/uktop.webp";
 import uktopTop from "@/assets/builds/case/uktop-top.webp";
 import uktopTopM from "@/assets/builds/case/uktop-topm.webp";
 import uktopDesktop from "@/assets/builds/case/uktop-desktop.jpg";
@@ -81,8 +74,6 @@ export type ProjectPage = {
   images: {
     /* Flat picture, also used when the page is shared. */
     hero: StaticImageData;
-    /* Cut-out monitor, tablet and phone, for the "next project" link. */
-    open: StaticImageData;
     /* Opening picture with monitor, tablet and phone; topM is cut for phones. */
     top: StaticImageData;
     topM: StaticImageData;
@@ -122,7 +113,7 @@ export const projectPages: ProjectPage[] = [
     features: [
       "Live search with product pictures",
       "Filters by size and price",
-      "Category pages with sub-category chips",
+      "Sub-category chips on every category",
       "Product gallery and size choice",
       "Add to cart with slide-in mini-cart",
       "Checkout with delivery choice and cash on delivery",
@@ -141,7 +132,7 @@ export const projectPages: ProjectPage[] = [
       { label: "Payment", value: "Pay once, it is fully yours" },
       { label: "Support", value: "3 months free" },
     ],
-    images: { hero: zushap, open: zushapOpen, top: zushapTop, topM: zushapTopM },
+    images: { hero: zushap, top: zushapTop, topM: zushapTopM },
     views: {
       desktop: {
         title: "Easy",
@@ -212,7 +203,7 @@ export const projectPages: ProjectPage[] = [
       { label: "Testing", value: "2,428 automated engine tests passing" },
       { label: "Support", value: "3 months free" },
     ],
-    images: { hero: sara, open: saraOpen, top: saraTop, topM: saraTopM },
+    images: { hero: sara, top: saraTop, topM: saraTopM },
     views: {
       desktop: {
         title: "Every call",
@@ -278,7 +269,7 @@ export const projectPages: ProjectPage[] = [
       { label: "Payment", value: "Cash on delivery" },
       { label: "Support", value: "3 months free" },
     ],
-    images: { hero: madleen, open: madleenOpen, top: madleenTop, topM: madleenTopM },
+    images: { hero: madleen, top: madleenTop, topM: madleenTopM },
     views: {
       desktop: {
         title: "A big catalogue,",
@@ -342,7 +333,7 @@ export const projectPages: ProjectPage[] = [
       { label: "My role", value: "E-Commerce Development Lead" },
       { label: "Years", value: "2023 to 2025" },
     ],
-    images: { hero: fenzacci, open: fenzacciOpen, top: fenzacciTop, topM: fenzacciTopM },
+    images: { hero: fenzacci, top: fenzacciTop, topM: fenzacciTopM },
     views: {
       desktop: {
         title: "The photos",
@@ -385,7 +376,7 @@ export const projectPages: ProjectPage[] = [
     summary:
       "A car-culture clothing store for a client in the USA, where every garment carries its own registration number. The order automation is live: each paid order becomes a print-ready draft, with the number on the sleeve, in about 15 seconds. The new store shown here is still being built.",
     features: [
-      "Paid orders turned into print-ready drafts",
+      "Print-ready drafts from paid orders",
       "Registration number placed on every order",
       "Live search suggestions while typing",
       "Category pages with a filter panel",
@@ -407,7 +398,7 @@ export const projectPages: ProjectPage[] = [
       { label: "Order automation", value: "Live since September 2026" },
       { label: "New store", value: "In progress" },
     ],
-    images: { hero: vinwear, open: vinwearOpen, top: vinwearTop, topM: vinwearTopM },
+    images: { hero: vinwear, top: vinwearTop, topM: vinwearTopM },
     views: {
       desktop: {
         title: "One product,",
@@ -453,7 +444,7 @@ export const projectPages: ProjectPage[] = [
       "Full-screen hero images",
       "Skylight collections and category pages",
       "Product pages with a request a quote button",
-      "Systems, custom design and why-us pages",
+      "Pages for systems and custom design",
       "Contact page with enquiry form",
       "Layouts for desktop, tablet and phone",
     ],
@@ -471,7 +462,7 @@ export const projectPages: ProjectPage[] = [
       { label: "Market", value: "UK" },
       { label: "Live at", value: "duomada.co.uk" },
     ],
-    images: { hero: duomada, open: duomadaOpen, top: duomadaTop, topM: duomadaTopM },
+    images: { hero: duomada, top: duomadaTop, topM: duomadaTopM },
     views: {
       desktop: {
         title: "The architecture",
@@ -535,7 +526,7 @@ export const projectPages: ProjectPage[] = [
       { label: "Market", value: "London, UK" },
       { label: "Live at", value: "uktop.eu" },
     ],
-    images: { hero: uktop, open: uktopOpen, top: uktopTop, topM: uktopTopM },
+    images: { hero: uktop, top: uktopTop, topM: uktopTopM },
     views: {
       desktop: {
         title: "Finished work",

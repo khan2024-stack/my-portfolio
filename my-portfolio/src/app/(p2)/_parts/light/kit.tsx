@@ -205,7 +205,7 @@ export function FaqList() {
     <div className="lx-faq">
       <div className="lx-faq__l">
         <SecHead eb="FAQs" title="Frequently asked questions" text={`Still have a question? Ask me directly. I reply personally from ${identity.location}.`} />
-        <Link className="lx-btn" href="/contact">Get in touch</Link>
+        <Link className="lx-btn" href="/contact#contact">Get in touch</Link>
       </div>
       <div className="lx-tile lx-faq__list">
         {FAQS.map((f, i) => (
