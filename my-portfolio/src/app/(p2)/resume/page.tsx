@@ -26,7 +26,7 @@ export default function P2Resume() {
         eb="Resume"
         title="Since 2017,"
         grey={`${WORDS[experience.length] ?? experience.length} roles, one straight line.`}
-        lede="From a Peshawar bootcamp to AI voice systems. Available for freelance projects."
+        lede="From a Peshawar bootcamp to production AI voice systems. Available for freelance projects."
         actions={[
           { label: "Download resume (PDF)", href: "/Muhammad-Sajjad-Resume.pdf", download: true },
           { label: "Contact me", href: "/contact", ghost: true },

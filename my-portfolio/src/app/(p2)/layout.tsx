@@ -13,7 +13,8 @@
 // styles on the live page, not the screenshot. Every number in p2.css
 // says where it came from.
 import type { Metadata, Viewport } from "next";
-import { Bricolage_Grotesque, DM_Sans, Geist, Geist_Mono, Instrument_Serif, Inter, Space_Grotesk } from "next/font/google";
+/* Fonts are kept in the project, so dev and builds never depend on Google (2026-12-12). */
+import localFont from "next/font/local";
 
 import { SITE_URL } from "@/app/portfolio-content/site-url";
 import { identity } from "@/app/portfolio-content/site-content";
@@ -32,30 +33,14 @@ import "./theme-light.css"; // light black-and-white design (2026-12-07); remove
    every heading at weight 500 (medium, not bold — the H1 computed
    font-weight: 500 at 64px), Inter carries body copy and the nav at
    16px weight 600. */
-const p2Display = Bricolage_Grotesque({
-  variable: "--p2-display",
-  subsets: ["latin"],
-  weight: ["500", "700"],
-  display: "swap",
-});
-const tGeist = Geist({ variable: "--t-geist", subsets: ["latin"], weight: ["400", "500", "600", "700"], display: "swap" });
+const p2Display = localFont({ src: "../../assets/fonts/bricolage-grotesque.woff2", variable: "--p2-display", weight: "500 700", display: "swap" });
+const tGeist = localFont({ src: "../../assets/fonts/geist.woff2", variable: "--t-geist", weight: "400 700", display: "swap" });
 /* The site fonts (chosen 2026-11-17): Space Grotesk for headings and titles, DM Sans for text. */
-const fGrotesk = Space_Grotesk({ variable: "--f-grotesk", subsets: ["latin"], weight: ["500", "600"], display: "swap" });
-const fDmSans = DM_Sans({ variable: "--f-dmsans", subsets: ["latin"], weight: ["400", "500", "600"], display: "swap" });
-const tGeistMono = Geist_Mono({ variable: "--t-geist-mono", subsets: ["latin"], weight: ["400", "500"], display: "swap" });
-const p2Serif = Instrument_Serif({
-  variable: "--p2-serif-face",
-  subsets: ["latin"],
-  weight: "400",
-  style: "italic",
-  display: "swap",
-});
-const p2Body = Inter({
-  variable: "--p2-body",
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  display: "swap",
-});
+const fGrotesk = localFont({ src: "../../assets/fonts/space-grotesk.woff2", variable: "--f-grotesk", weight: "500 600", display: "swap" });
+const fDmSans = localFont({ src: "../../assets/fonts/dm-sans.woff2", variable: "--f-dmsans", weight: "400 600", display: "swap" });
+const tGeistMono = localFont({ src: "../../assets/fonts/geist-mono.woff2", variable: "--t-geist-mono", weight: "400 500", display: "swap" });
+const p2Serif = localFont({ src: "../../assets/fonts/instrument-serif-italic.woff2", variable: "--p2-serif-face", weight: "400", style: "italic", display: "swap" });
+const p2Body = localFont({ src: "../../assets/fonts/inter.woff2", variable: "--p2-body", weight: "400 600", display: "swap" });
 
 /* Tints the phone browser's address bar to match the header. */
 export const viewport: Viewport = {

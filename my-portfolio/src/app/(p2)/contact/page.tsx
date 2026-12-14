@@ -67,7 +67,7 @@ export default function P2Contact() {
       </section>
 
       <section className="lx-sec lx-wrap">
-        <SecHead eb="Other ways" title="Prefer to reach me directly?" text="Email, WhatsApp or a message on social. Every one comes straight to me." />
+        <SecHead eb="Other ways" title="Prefer to reach me directly?" text="Email, WhatsApp or social. Every message reaches me directly." />
         <div className="lx-ways">
           {ways.map((w) => {
             const Icon = w.icon;

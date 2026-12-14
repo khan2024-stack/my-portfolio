@@ -20,6 +20,8 @@ const nextConfig: NextConfig = {
       { source: "/page/work", destination: "/#work", permanent: true },
       { source: "/page/resume", destination: "/#resume", permanent: true },
       { source: "/page/contact", destination: "/#contact", permanent: true },
+      /* Nexr was taken off the site (owner, 2026-12-12). */
+      { source: "/work/nexr", destination: "/work", permanent: true },
       { source: "/page", destination: "/", permanent: true },
       { source: "/page/:path*", destination: "/", permanent: true },
       /* The North design lived at /portfolio-2 while the old layout held

@@ -12,6 +12,14 @@ import {
 import { FAQS } from "@/app/portfolio-content/faqs";
 import ContactForm from "../ContactForm";
 import { waHref } from "../GetInTouch";
+import cutZuShap from "@/assets/builds/cut/zushap.webp";
+import cutSara from "@/assets/builds/cut/sara.webp";
+import cutMadleen from "@/assets/builds/cut/madleen.webp";
+import cutDuomada from "@/assets/builds/cut/duomada.webp";
+import cutFenzacci from "@/assets/builds/cut/fenzacci.webp";
+import cutVinWear from "@/assets/builds/cut/vinwear.webp";
+import cutUkTop from "@/assets/builds/cut/uktop.webp";
+import type { StaticImageData } from "next/image";
 
 /**
  * Shared pieces of the light design (2026-12-07), used by the home page
@@ -41,7 +49,7 @@ export const ICON = {
   term: '<path d="M5 8l4 4-4 4M12 17h7"/>',
   chat: '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>',
   pen: '<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/>',
-  build: '<path d="M14 6l4 4-8 8H6v-4z"/><path d="M3 21h18"/>',
+  build: '<path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/>',
   mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
   arrow: '<path d="M7 17L17 7M8 7h9v9"/>',
   rocket: '<path d="M12 15l-3-3c1-4 4-8 10-9-1 6-5 9-9 10z"/><path d="M9 12H5l2-3h4M12 15v4l3-2v-4"/>',
@@ -130,7 +138,7 @@ export function Pricing() {
             <p className="lx-pr__s">{t.sub}</p>
             <div className="lx-pr__f">
               <small>{t.price ? "Starting from" : "Price"}</small>
-              <b>{t.price ?? "Let’s talk"}</b>
+              <b className={t.price ? undefined : "is-quote"}>{t.price ?? "Custom quote"}</b>
               <span>{t.note}</span>
             </div>
             <ul>{t.includes.map((i) => <li key={i}>{i}</li>)}</ul>
@@ -196,7 +204,7 @@ export function FaqList() {
   return (
     <div className="lx-faq">
       <div className="lx-faq__l">
-        <SecHead eb="FAQs" title="Frequently asked questions" text={`Still have a question? Ask me directly. I reply personally, from ${identity.location}.`} />
+        <SecHead eb="FAQs" title="Frequently asked questions" text={`Still have a question? Ask me directly. I reply personally from ${identity.location}.`} />
         <Link className="lx-btn" href="/contact">Get in touch</Link>
       </div>
       <div className="lx-tile lx-faq__list">
@@ -216,7 +224,7 @@ export function CtaEnd({ title = "Let’s build something", grey = "that stays l
   return (
     <section className="lx-cta lx-wrap">
       <h2>{title}<br /><span>{grey}</span></h2>
-      <p>Remote, for clients in the UAE, UK, USA and beyond.</p>
+      <p>Tell me what you&rsquo;re building. You&rsquo;ll get an approach, an estimate and a start date.</p>
       <div className="lx-acts">
         <Link className="lx-btn" href="/contact">Start a project</Link>
         <a className="lx-btn lx-btn--w" href={waHref} target="_blank" rel="noopener noreferrer">Message on WhatsApp</a>
@@ -224,3 +232,12 @@ export function CtaEnd({ title = "Let’s build something", grey = "that stays l
     </section>
   );
 }
+
+
+/* Project pictures as cut-out devices, shown on one light gray stage. */
+export const CUT: Record<string, StaticImageData> = {
+  ZuShap: cutZuShap, Sara: cutSara, Madleen: cutMadleen, Duomada: cutDuomada,
+  Fenzacci: cutFenzacci, "VIN Wear": cutVinWear, "UK Top": cutUkTop,
+};
+/* One light gray stage for every project, so the cards match the services images. */
+export const STAGE = { background: "linear-gradient(135deg, #f0f0f3 0%, #e4e4e8 100%)" };

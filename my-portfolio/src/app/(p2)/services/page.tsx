@@ -3,21 +3,28 @@ import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
 import { pageMeta } from "@/app/portfolio-content/seo";
 import { processSteps, services } from "@/app/portfolio-content/site-content";
-import svcWeb from "@/assets/services/fit/web-platforms.jpg";
-import svcVoice from "@/assets/services/fit/ai-voice.jpg";
-import svcAuto from "@/assets/services/fit/automation.jpg";
-import svcCare from "@/assets/services/fit/management.jpg";
+import svcWeb from "@/assets/services/fit/web-platforms-v10.jpg";
+import svcVoice from "@/assets/services/fit/ai-voice-v10.jpg";
+import svcAuto from "@/assets/services/fit/automation-v10.jpg";
+import svcCare from "@/assets/services/fit/management-v10.jpg";
 import { CtaEnd, ICON, PageHead, Pricing, SecHead, Svg } from "../_parts/light/kit";
 
 export const metadata: Metadata = {
   ...pageMeta({
     title: "Services",
     description:
-      "E-commerce and web platforms, AI and voice systems, automation, and ongoing management and support — scoped and quoted in writing. Django, FastAPI, Node.js, PostgreSQL, React, Next.js, Twilio, Pinecone.",
+      "E-commerce and web platforms, AI and voice systems, automation, and ongoing management and support — scoped and quoted in writing.",
     path: "/services",
   }),
 };
 
+/* Real product screens (2026-12-12); the admin screens hold sample data. */
+const ALT: Record<string, string> = {
+  "Web Platforms": "ZuShap store on a desktop monitor, a tablet and a phone",
+  "AI & Voice Systems": "Sara voice agent: call screens on two phones and the knowledge base on a tablet, with sample data",
+  "Automation & Infrastructure": "VIN Wear store on a desktop monitor, its cart on a tablet and a placed order on a phone",
+  "Management & Support": "Sara admin console on a desktop monitor, a tablet and a phone, with sample data",
+};
 const IMG: Record<string, StaticImageData> = {
   "Web Platforms": svcWeb,
   "AI & Voice Systems": svcVoice,
@@ -32,7 +39,7 @@ const CARD: Record<string, { text: string; points: string[] }> = {
   },
   "AI & Voice Systems": {
     text: "Phone and chat agents that answer from your own data and remember the whole call.",
-    points: ["Real-time voice over Twilio", "Streaming STT and TTS", "Answers grounded in your own data", "In-call memory and persona control"],
+    points: ["Real-time phone calls", "Natural speech in and out", "Answers grounded in your own data", "In-call memory and persona control"],
   },
   "Automation & Infrastructure": {
     text: "Systems that remove the manual step, and releases that ship without downtime.",
@@ -57,7 +64,7 @@ export default function P2Services() {
         eb="Services"
         title="Four things,"
         grey="done properly."
-        lede="E-commerce and web platforms, AI and voice systems, the automation that keeps them running, and the support that looks after them once they are live."
+        lede="E-commerce and web platforms, AI and voice systems, the automation behind them, and ongoing support once they are live."
         actions={[
           { label: "Start a project", href: "/contact" },
           { label: "See pricing", href: "#pricing", ghost: true },
@@ -69,7 +76,7 @@ export default function P2Services() {
           const c = CARD[s.title] ?? { text: s.body, points: s.capabilities.slice(0, 4) };
           return (
             <Link key={s.title} className="lx-tile lx-sc" href={`/contact?service=${encodeURIComponent(s.title)}#message`}>
-              <div className="lx-sc__fr"><Image src={IMG[s.title]} alt="" sizes="(max-width: 680px) 100vw, (max-width: 1000px) 90vw, 560px" /></div>
+              <div className="lx-sc__fr"><Image src={IMG[s.title]} alt={ALT[s.title] ?? ""} sizes="(max-width: 680px) 100vw, (max-width: 1000px) 90vw, 560px" /></div>
               <div className="lx-sc__bd">
                 <span className="lx-eb">{s.sub}</span>
                 <h2>{s.title}</h2>
@@ -83,7 +90,7 @@ export default function P2Services() {
       </section>
 
       <section className="lx-sec lx-wrap">
-        <SecHead eb="Process" title="How a project runs" text="The same four stages every time, so you always know what happens next." />
+        <SecHead eb="Process" title="How a project runs" text="The same four stages on every project, so you always know what comes next." />
         <div className="lx-why">
           {processSteps.map((p, i) => (
             <div key={p.title} className="lx-tile">
@@ -96,7 +103,7 @@ export default function P2Services() {
       </section>
 
       <section className="lx-sec lx-wrap" id="pricing">
-        <SecHead eb="Pricing" title="Clear prices before we start" text="Pick a ready-built product or ask for a custom quote. You get the scope and the price in writing first." />
+        <SecHead eb="Pricing" title="Clear prices before we start" text="The voice agent has a published starting price. Everything else is quoted to your scope, in writing, before work begins." />
         <Pricing />
       </section>
 

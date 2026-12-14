@@ -1,5 +1,6 @@
 import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
+import { AboutBox } from "./AboutBox";
 import {
   awards,
   clients,
@@ -9,12 +10,12 @@ import {
   testimonials,
 } from "@/app/portfolio-content/site-content";
 import { projectPages } from "@/app/portfolio-content/project-pages";
-import { CtaEnd, ContactPanel, ICON, Pricing, SecHead, StatsBar, Stars, Svg, ratingAvg, stat } from "./kit";
+import { CUT, CtaEnd, ContactPanel, ICON, Pricing, SecHead, StatsBar, Stars, Svg, ratingAvg, stat, STAGE } from "./kit";
 import vinwear from "@/assets/builds/vinwear.jpg";
-import svcWeb from "@/assets/services/web-platforms.jpg";
-import svcVoice from "@/assets/services/ai-voice.jpg";
-import svcAuto from "@/assets/services/automation.jpg";
-import svcCare from "@/assets/services/management.jpg";
+import svcWeb from "@/assets/services/fit/web-platforms-v10.jpg";
+import svcVoice from "@/assets/services/fit/ai-voice-v10.jpg";
+import svcAuto from "@/assets/services/fit/automation-v10.jpg";
+import svcCare from "@/assets/services/fit/management-v10.jpg";
 
 /**
  * Home, light design (2026-12-07).
@@ -38,11 +39,11 @@ const card = (slug: string, body: string, tags: string[]): Card => {
   return { title: p.name, body, tags, image: p.images.hero, href: `/work/${slug}`, alt: p.heroAlt ?? `${p.name} on a laptop, tablet and phone` };
 };
 const WORK: Card[] = [
-  card("sara", "AI voice agent that answers inbound sales calls in English and Gulf Arabic.", ["AI & Voice", "Twilio", "Deepgram"]),
-  card("madleen", "Online fashion store with live search, cart and a full admin panel.", ["E-commerce", "Next.js"]),
-  card("nexr", "Fashion store for a brand in Pakistan.", ["E-commerce", "Pakistan"]),
+  card("sara", "AI voice agent that answers inbound sales calls in English and Gulf Arabic.", ["AI voice agent", "UAE"]),
+  card("madleen", "Online fashion store with live search, cart and a full admin panel.", ["E-commerce", "Online store"]),
   card("fenzacci", "Custom fashion store for a UAE trading company.", ["E-commerce", "UAE"]),
-  { title: "VIN Wear", body: "Shopify store automated from paid order to print-ready draft.", tags: ["Shopify automation", "USA"], image: vinwear, href: "/work", alt: "VIN Wear store on a laptop, tablet and phone" },
+  { title: "VIN Wear", body: "Shopify store automated from paid order to print-ready draft.", tags: ["Shopify automation", "USA"], image: vinwear, href: "/work", alt: "VIN Wear store on a desktop monitor, a tablet and a phone" },
+  card("duomada", "Website for a UK skylight company, from collections to enquiry.", ["Business website", "UK"]),
   card("uktop", "Business website for a UK company, from design to deployment.", ["Business website", "UK"]),
 ];
 
@@ -51,14 +52,25 @@ const SVC_EXTRA: Record<string, { image: StaticImageData; text: string; chips: s
   "Web Platforms": { image: svcWeb, text: "Commerce sites and custom platforms, from a design file to a live store that takes payments.", chips: ["Storefronts", "Admin panels", "Payments & shipping", "SEO"] },
   "AI & Voice Systems": { image: svcVoice, text: "Phone and chat agents that answer from your own data and remember the whole call.", chips: ["Real-time voice", "Your own data", "In-call memory"] },
   "Automation & Infrastructure": { image: svcAuto, text: "Systems that remove the manual step, and releases that ship without downtime.", chips: ["Scheduled reports", "API connectors", "Zero-downtime releases"] },
-  "Management & Support": { image: svcCare, text: "One accountable person looking after what is already live.", chips: ["Uptime monitoring", "Updates & fixes", "Managed backups"] },
+  "Management & Support": { image: svcCare, text: "One accountable engineer looking after everything already live.", chips: ["Uptime monitoring", "Updates & fixes", "Managed backups"] },
 };
 
+/* "How I work": only what the site already says elsewhere (process, services, pricing). */
+const HOW_I_WORK = [
+  "Today I work remotely with businesses in the UAE, UK and USA, on projects where reliability matters more than launch day.",
+  "My focus is what happens after launch: fast pages, safe releases and systems that run without supervision. You work with one engineer from the first call through launch and beyond.",
+  "Every project starts with a conversation about what you need and what already exists. You get a clear scope, a fixed timeline and a written price before any code is written.",
+  "During the build you get weekly updates you can open and click, so there are no long silences and no surprises at the end. Data, API and interface decisions are settled early, so the work never stalls on a question we should have answered.",
+  "Launch is not the finish line. I deploy, set up monitoring and walk your team through everything, then stay on through a support window while it settles.",
+  "After that I can keep looking after it: updates, fixes, backups and one accountable person to call.",
+];
+
+/* Tool chips are general skills only. Never tie a tool to a project, so a build can't be copied from the page. */
 const WHY = [
-  { icon: ICON.server, title: "Backend", text: "APIs, data and auth that hold up under real traffic.", chips: ["Django", "FastAPI", "Node.js"] },
-  { icon: ICON.layout, title: "Frontend", text: "Custom interfaces, built from the design file to deploy.", chips: ["React", "Next.js", "TypeScript"] },
-  { icon: ICON.mic, title: "AI & Voice", text: "Voice and chat agents that handle calls in two languages.", chips: ["Deepgram", "Twilio", "Pinecone"] },
-  { icon: ICON.term, title: "DevOps", text: `Containers, CI/CD and cloud hosting. Deployments ${stat("Faster deployments").value}% faster after one rollout.`, chips: ["Cloud Run", "Docker", "Nginx"] },
+  { icon: ICON.server, title: "Backend", text: "APIs, data and auth that hold up under real traffic.", chips: ["APIs", "Databases", "Secure sign-in"], tools: ["Django", "FastAPI", "Node.js"] },
+  { icon: ICON.layout, title: "Frontend", text: "Custom interfaces, from design file to production.", chips: ["Responsive layouts", "Fast pages", "Admin panels"], tools: ["React", "Next.js", "TypeScript"] },
+  { icon: ICON.mic, title: "AI & Voice", text: "Voice and chat agents that handle calls in English and Gulf Arabic.", chips: ["Phone agents", "Chat agents", "Your own data"], tools: ["Deepgram", "Twilio", "Pinecone"] },
+  { icon: ICON.term, title: "DevOps", text: `Containers, CI/CD and cloud hosting. Deployments ${stat("Faster deployments").value}% faster after one rollout.`, chips: ["Cloud hosting", "CI/CD", "Monitoring"], tools: ["Cloud Run", "Docker", "Nginx"] },
 ];
 
 const gold = awards.find((a) => a.title === "Gold medalist");
@@ -82,15 +94,15 @@ export default function LightHome() {
           <div className="lx-hero__txt">
             <h1>{titleA} <span>{titleB}</span></h1>
             <p className="lx-hero__sub">
-              I&rsquo;m {identity.fullName}, a full-stack engineer building online stores, AI voice agents and
-              automation for clients in the UAE, UK and USA. In production since 2017.
+              I&rsquo;m {identity.fullName}, a full-stack engineer shipping production software since 2017. Online stores,
+              AI voice agents and automation for businesses in the UAE, UK and USA.
             </p>
             <div className="lx-acts">
               <Link className="lx-btn" href="/work">View my work</Link>
               <Link className="lx-btn lx-btn--w" href="/contact">Contact me</Link>
             </div>
             <div className="lx-trust">
-              <p>Trusted by clients in the UAE, UK and USA</p>
+              <p>Selected clients</p>
               <ul>{clients.map((c) => <li key={c.name}>{c.name}</li>)}</ul>
             </div>
           </div>
@@ -107,17 +119,17 @@ export default function LightHome() {
 
       {/* ── Work ── */}
       <section className="lx-sec lx-wrap" id="work">
-        <SecHead eb="Selected work" title="Live products, built end to end" text="Online stores, a voice agent and a business website, all running today. Each project has its own page with every screen." href="/work" cta="See all work" />
+        <SecHead eb="Selected work" title="Real products, built end to end" text="Online stores, an AI voice agent and business websites. Open one to take a closer look." href="/work" cta="See all work" />
         <article className="lx-tile lx-feat">
-          <Link className="lx-feat__im" href="/work/zushap" style={{ background: zushap.colors.hero }}>
-            <Image src={zushap.images.hero} alt={zushap.heroAlt ?? "ZuShap on a laptop, tablet and phone"} sizes="(max-width: 1000px) 100vw, 800px" />
+          <Link className="lx-feat__im" href="/work/zushap" style={STAGE}>
+            <Image src={CUT.ZuShap} alt={zushap.heroAlt ?? "ZuShap on a laptop, tablet and phone"} sizes="(max-width: 1000px) 100vw, 800px" />
           </Link>
           <div className="lx-feat__bd">
-            <span className="lx-eb">Featured project</span>
+            <span className="lx-pill"><span aria-hidden="true">&#9733;</span> Featured project</span>
             <h3>{zushap.name}</h3>
-            <p>Our own online store on Medusa and Next.js, ready to launch with your brand in days.</p>
+            <p>Our own store platform, launched under your brand in days.</p>
             <div className="lx-figs">
-              <div><b>{store.price}</b><span>{store.note.toLowerCase()}</span></div>
+              <div><b>{store.price ?? "Custom"}</b><span>{store.price ? store.note.toLowerCase() : "price for your store"}</span></div>
               <div><b>3 months</b><span>free support</span></div>
             </div>
             <Link className="lx-btn" href="/work/zushap">See the project</Link>
@@ -126,9 +138,9 @@ export default function LightHome() {
         <div className="lx-wg">
           {WORK.map((w) => (
             <Link key={w.title} className="lx-tile lx-wk" href={w.href}>
-              <Image src={w.image} alt={w.alt} sizes="(max-width: 680px) 100vw, 600px" />
+              <span className="lx-wk__im" style={STAGE}><Image src={CUT[w.title] ?? w.image} alt={w.alt} sizes="(max-width: 680px) 90vw, (max-width: 1000px) 45vw, 380px" /><span className="lx-go" aria-hidden="true">&#8599;</span></span>
               <div className="lx-wk__bd">
-                <div className="lx-wk__tt"><h3>{w.title}</h3><span className="lx-go" aria-hidden="true">&#8599;</span></div>
+                <div className="lx-wk__tt"><h3>{w.title}</h3></div>
                 <p>{w.body}</p>
                 <div className="lx-chips">{w.tags.map((t) => <span key={t} className="lx-chip">{t}</span>)}</div>
               </div>
@@ -139,12 +151,11 @@ export default function LightHome() {
 
       {/* ── About ── */}
       <section className="lx-sec lx-wrap" id="about">
-        <SecHead eb="About me" title="Nine years of shipping real products" text="Who I am and how I work. The projects above show what that looks like." />
+        <SecHead eb="About me" title="Shipping production software since 2017" text="What working with me looks like, from the first call to long after launch." />
         <div className="lx-tile lx-ab">
           <div className="lx-ab__l">
             <h3>How I work</h3>
-            <p className="lx-ab__p1">I started building software in production in 2017, and today I work remotely with businesses in the UAE, UK and USA.</p>
-            <p>I care most about what happens after launch: pages that stay fast, releases that don&rsquo;t break anything, and systems that keep running without someone watching them. You work with one person from the first call to launch, and after it.</p>
+            <AboutBox paras={HOW_I_WORK} />
             <div className="lx-ab__foot">
               <div className="lx-sig"><b>{identity.fullName}</b><span>{identity.role} · {identity.location}</span></div>
               <div className="lx-acts">
@@ -168,7 +179,7 @@ export default function LightHome() {
 
       {/* ── Services ── */}
       <section className="lx-sec lx-wrap" id="services">
-        <SecHead eb="Services" title="Everything your product needs" text="I build it, automate it and look after it once it’s live. Every project is scoped and priced in writing first." href="/services" cta="All services" />
+        <SecHead eb="Services" title="Build, automate, support" text="From the first build to long-term care. Every project is scoped and priced in writing before work begins." href="/services" cta="All services" />
         <div className="lx-svc">
           {services.map((s) => {
             const x = SVC_EXTRA[s.title];
@@ -187,7 +198,7 @@ export default function LightHome() {
 
       {/* ── Why ── */}
       <section className="lx-sec lx-wrap">
-        <SecHead eb="Why work with me" title="One engineer, no hand-offs" text="Backend, frontend, AI and infrastructure handled by the same person, so nothing gets lost between teams." />
+        <SecHead eb="Why work with me" title="One engineer, no hand-offs" text="Backend, frontend, AI and infrastructure under one owner, so decisions are fast and nothing falls between teams." />
         <div className="lx-why">
           {WHY.map((w) => (
             <div key={w.title} className="lx-tile">
@@ -195,6 +206,7 @@ export default function LightHome() {
               <h3>{w.title}</h3>
               <p>{w.text}</p>
               <div className="lx-chips">{w.chips.map((c) => <span key={c} className="lx-chip">{c}</span>)}</div>
+              <div className="lx-chips lx-chips--tools">{w.tools.map((c) => <span key={c} className="lx-chip">{c}</span>)}</div>
             </div>
           ))}
         </div>
@@ -202,14 +214,14 @@ export default function LightHome() {
 
       {/* ── Pricing ── */}
       <section className="lx-sec lx-wrap" id="pricing">
-        <SecHead eb="Pricing" title="Clear prices before we start" text="Pick a ready-built product or ask for a custom quote. You get the scope and the price in writing first." />
+        <SecHead eb="Pricing" title="Clear prices before we start" text="The voice agent has a published starting price. Everything else is quoted to your scope, in writing, before work begins." />
         <Pricing />
       </section>
 
       {/* ── Reviews ── */}
       {lead ? (
         <section className="lx-sec lx-wrap" id="testimonials">
-          <SecHead eb="Client reviews" title="Trusted by the people I build for" text="Words from clients in the UAE, UK and USA, shared with their permission." />
+          <SecHead eb="Client reviews" title="Trusted by the people I build for" text="Shared with permission by clients in the UAE, UK and USA." />
           <div className="lx-rv">
             <figure className="lx-tile lx-rv__q">
               <Stars n={lead.stars} />

@@ -8,7 +8,7 @@
 // To add a question, add one { q, a } entry below: the page, the FAQ
 // data and /llms.txt all pick it up. Notes on the search tools are in
 // README.md, "Search (SEO) and AI search"; names and keywords are in seo.ts.
-import { about, contact, identity, services, skills } from "./site-content";
+import { about, contact, identity, services } from "./site-content";
 
 export const FAQS: { q: string; a: string }[] = [
   {
@@ -31,7 +31,7 @@ export const FAQS: { q: string; a: string }[] = [
   },
   {
     q: "What do you work in?",
-    a: skills.map((s) => `${s.group}: ${s.items.join(" · ")}`).join(". ") + ".",
+    a: "Web platforms and online stores, AI voice and chat agents, automation and cloud hosting. I work across the whole product, from the database to the screen your customer uses.",
   },
   {
     q: "What languages do you work in?",

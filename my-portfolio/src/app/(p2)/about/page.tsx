@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   ...pageMeta({
     title: "About",
     description:
-      "Muhammad Sajjad — full-stack and AI engineer in production since 2017. Gold medalist, A1 in Computer Science; led e-commerce for a UAE company, built a live AI voice agent in Abu Dhabi, automates a US Shopify store.",
+      "Muhammad Sajjad — full-stack and AI engineer in production since 2017. Gold medalist, A1 in Computer Science; led e-commerce for a UAE company, built an AI voice agent for a company in Abu Dhabi, automates a US Shopify store.",
     path: "/about",
   }),
 };
@@ -52,7 +52,7 @@ export default function P2About() {
         eb="About"
         title="One engineer,"
         grey="end to end."
-        lede="Full-stack engineer in Peshawar, in production since 2017. I build online stores, AI voice agents and the automation behind them for clients in the UAE, UK and USA."
+        lede="Full-stack engineer based in Peshawar, shipping production software since 2017. I build online stores, AI voice agents and the automation behind them for clients in the UAE, UK and USA."
         actions={[
           { label: "Start a project", href: "/contact" },
           { label: "View resume", href: "/resume", ghost: true },
@@ -69,7 +69,7 @@ export default function P2About() {
       </section>
 
       <section className="lx-sec lx-wrap">
-        <SecHead eb="My story" title="From a Peshawar bootcamp to AI voice agents" text="How the work built up, year by year." />
+        <SecHead eb="My story" title="From a Peshawar bootcamp to AI voice agents" text="How the work grew, year by year." />
         <div className="lx-tile lx-story">
           <div className="lx-story__txt">
             {about.paragraphs.map((p, i) => (
@@ -113,7 +113,7 @@ export default function P2About() {
       </section>
 
       <section className="lx-sec lx-wrap">
-        <SecHead eb="Skills" title="What I work with" text="Tools I use in production, every one of them on a shipped project." />
+        <SecHead eb="Skills" title="What I work with" text="The main tools I work with across web, AI and cloud." />
         <SkillsGrid />
       </section>
 

@@ -83,7 +83,7 @@ export const sections = {
    thought. It exists because with no quotes on the page, every claim a
    visitor reads is you describing yourself.                         */
 /* `tag` is the kind of work done for them — shown as a small label on the
-   hero's "Worked with" chips, so the voice agent (Capital X Car Care) and
+   hero's "Worked with" chips, so the voice agent (car care company) and
    the Shopify automation (VIN Wear) read as what they are, not just names. */
 export const clients: {
   name: string;
@@ -91,7 +91,7 @@ export const clients: {
   place: string;
 }[] = [
   { name: "VIN Wear", region: "USA", place: "United States" },
-  { name: "Capital X Car Care", region: "UAE", place: "Abu Dhabi" },
+  { name: "Car care company, Abu Dhabi", region: "UAE", place: "Abu Dhabi" },
   { name: "Fenzacci Trading", region: "UAE", place: "United Arab Emirates" },
   { name: "Duomada", region: "UK", place: "United Kingdom" },
   { name: "UKTOP", region: "UK", place: "London" },
@@ -316,7 +316,7 @@ export const stats = [
      in the past and read as the year the work stopped — with Fenzacci,
      Sara, Duomada and UKTOP all after it. "Since 2019" is the same
      claim without the false full stop. */
-  { value: 15,  unit: "+", label: "Applications built", source: "Django, React and Next.js since <b>2019</b>" },
+  { value: 15,  unit: "+", label: "Applications built", source: "Web apps and online stores since <b>2019</b>" },
   /* 90 is Sajjad's own figure (Aug 2026) — the CV carries no percentage
      ("fast load times", no number), so his statement is the only source
      there is. The bio and resume bullets quote the same number so the
@@ -345,9 +345,9 @@ export const services = [
   {
     title: "Web Platforms",
     sub: "Design through to deployment",
-    body: "Commerce sites, dashboards and custom platforms — Django, FastAPI or Node.js behind React, Next.js and TypeScript, on PostgreSQL or MySQL — taken from a design file to a live, indexed site that takes payments.",
+    body: "Commerce sites, dashboards and custom platforms, taken from a design file to a live, indexed site that takes payments.",
     capabilities: [
-      "Django, FastAPI or Node.js with React, Next.js and TypeScript",
+      "A proven, modern web stack chosen for your project",
       "Figma, XD and PSD to production",
       "Payment, shipping and third-party APIs",
       "Admin dashboards and role permissions",
@@ -360,7 +360,7 @@ export const services = [
     sub: "Built for live conversation",
     body: "Phone and chat agents with streaming speech, answers grounded in your own data, and memory across the whole call.",
     capabilities: [
-      "Real-time voice over Twilio",
+      "Real-time phone calls",
       "Streaming STT and TTS",
       "LLM routing with fallback",
       "Answers grounded in your own data",
@@ -376,7 +376,7 @@ export const services = [
       "Apps Script and API connectors",
       "Scheduled reporting and validation",
       "CI/CD pipelines",
-      "Docker and Nginx configuration",
+      "Server and hosting setup",
       "AWS / GCP deployment",
       "Zero-downtime releases",
     ],
@@ -413,8 +413,8 @@ export const pricing: PriceTier[] = [
   {
     title: "E-commerce Store",
     sub: "Ready-built, launched with your brand",
-    price: "$12,000",
-    note: "One-time payment",
+    price: null,
+    note: "Quoted for your catalogue and brand",
     includes: [
       "Live search and filters",
       "Cart and checkout",
@@ -482,12 +482,12 @@ type Project = {
 /* One card per project page. Card text and image come from the page data,
    so a card and its page cannot disagree. */
 const cardMeta: Record<string, { category: string; tech: string }> = {
-  zushap: { category: "Online store · Our own build", tech: "Medusa · Next.js" },
-  nexr: { category: "Fashion store · Pakistan", tech: "Medusa · Next.js" },
-  sara: { category: "AI voice agent · English and Gulf Arabic", tech: "FastAPI · Gemini · Deepgram" },
-  madleen: { category: "Online fashion store", tech: "Medusa · Next.js" },
-  fenzacci: { category: "Custom fashion store · UAE", tech: "Django · React" },
-  uktop: { category: "Business website · UK", tech: "Next.js" },
+  zushap: { category: "Online store · Our own build", tech: "Storefront · Admin panel" },
+  sara: { category: "AI voice agent · English and Gulf Arabic", tech: "Voice AI · Admin console" },
+  madleen: { category: "Online fashion store", tech: "Storefront · Admin panel" },
+  fenzacci: { category: "Custom fashion store · UAE", tech: "Custom storefront · Admin panel" },
+  duomada: { category: "Skylight company website · UK", tech: "Business website · Product catalogue" },
+  uktop: { category: "Business website · UK", tech: "Business website" },
 };
 
 export const projects: Project[] = projectPages.map((p) => ({
@@ -510,20 +510,14 @@ export const earlierWork: { title: string; category: string; body: string; href?
     body: "A Python service that turns each paid Shopify order into a Printful draft with the numbered tag on the sleeve, in about 15 seconds.",
   },
   {
-    title: "Duomada Skylights",
-    category: "E-commerce platform · UK",
-    body: "A full custom build for a UK skylight and roof lantern company, with a size and colour variant matrix and its own admin dashboard.",
-    href: "https://duomada.co.uk",
-  },
-  {
     title: "Multi-Filter Retail Store",
-    category: "E-commerce store · Django",
+    category: "E-commerce store",
     body: "Built around filtering by colour and size, with cart, wishlist, order management, payments and email notifications behind a full admin panel.",
   },
   {
     title: "PSD-to-Production Storefront",
     category: "E-commerce storefront · Design to code",
-    body: "A custom PSD taken to a responsive frontend in hand-written HTML and CSS, then wired to a Django backend for products, cart and authentication.",
+    body: "A custom PSD taken to a responsive frontend in hand-written HTML and CSS, then connected to a custom backend for products, cart and authentication.",
   },
 ];
 
@@ -566,22 +560,23 @@ export const experience = [
     org: "VIN Wear · United States · Remote freelance",
     points: [
       "Built the order automation behind <em>VIN Wear</em>, a Shopify store whose garments each carry a registration number on the sleeve — the number is placed on every order with no manual step",
-      "Python service on the Shopify and Printful APIs: from <em>paid order to tag on a Printful draft in about 15 seconds</em>, with signed webhooks and three retries before a human alert",
-      "Live since <em>17 September 2026</em> on its own Ubuntu server behind Caddy; eleven step-by-step tests, and a Custom VIN feature currently in progress",
+      "An automation service that takes every <em>paid order to a print-ready draft in about 15 seconds</em>, with signed webhooks and three retries before a human alert",
+      "Live since <em>17 September 2026</em> on its own dedicated server; eleven step-by-step tests, and a Custom VIN feature currently in progress",
       "Set up the store's transactional emails, product reviews and star ratings alongside the automation",
     ],
   },
   {
     /* Confirm the start date — dated from the end of the Fenzacci role. */
-    period: "2025 — Present",
-    duration: "Current",
+    period: "2025 — Sep 2026",
+    duration: "Past role",
     title: "AI Voice Systems Engineer",
-    org: "Capital X Car Care · Abu Dhabi, United Arab Emirates",
+    org: "Car care company, Abu Dhabi · United Arab Emirates",
     points: [
-      "Built <em>Sara</em>, a bilingual English and Gulf Arabic phone agent for inbound sales calls on FastAPI",
+      "Built <em>Sara</em>, a bilingual English and Gulf Arabic phone agent for inbound sales calls",
       "Designed the conversation pipeline end to end — intent, routing, price lookup, generation and persona control",
       "Backed by <em>2,428 automated engine tests</em> passing as of August 2026",
-      "Deployed on Google Cloud Run with Twilio media streaming, Redis session state and streaming STT and TTS",
+      "Built on real-time call streaming, live speech recognition and session memory, so callers can interrupt and ask follow-up questions",
+      "Completed the <em>final version in September 2026</em>, after a last round of fixes from test calls: bookings, price questions and Arabic answers",
     ],
   },
   {
@@ -590,7 +585,7 @@ export const experience = [
     title: "E-Commerce Development Lead",
     org: "Fenzacci Trading L.L.C · United Arab Emirates",
     points: [
-      "Led full lifecycle development of an e-commerce platform in Django and React",
+      "Led full lifecycle development of a custom e-commerce platform",
       "Architected a scalable backend with payment and inventory integrations",
       "Optimised performance — <em>90% faster load times</em>",
       "Implemented CI/CD pipelines, <em>reducing deployment time by 80%</em>",
@@ -613,7 +608,7 @@ export const experience = [
     title: "Full Stack Developer — Remote & Freelance",
     org: "Various clients and agencies · Pakistan / Remote",
     points: [
-      "Built <em>15+ web applications</em> on the Django and React stack",
+      "Built <em>15+ web applications</em> for clients",
       "Integrated payment systems including Stripe and PayPal",
       "Deployed on AWS and Heroku with <em>100% uptime</em>",
       "Reduced client operational costs by <em>30%</em> through automation",
@@ -659,13 +654,6 @@ export const education = [
     points: ["Computer Science · four years"],
   },
   {
-    period: "2014",
-    duration: "Diploma",
-    title: "Diploma of Associate Engineer (DAE)",
-    org: "Government College of Technology · Peshawar, Pakistan",
-    points: ["First Division — <em>60%</em>"],
-  },
-  {
     period: "2017 — 2019",
     duration: "Bootcamp",
     title: "Full-Stack Development Bootcamp",
@@ -674,6 +662,13 @@ export const education = [
       "<em>Graduated</em> the full-stack programme",
       "Open-source contributions alongside the course",
     ],
+  },
+  {
+    period: "2014",
+    duration: "Diploma",
+    title: "Diploma of Associate Engineer (DAE)",
+    org: "Government College of Technology · Peshawar, Pakistan",
+    points: ["First Division — <em>60%</em>"],
   },
 ];
 
@@ -696,14 +691,14 @@ export const about = {
        carries the history instead — three roles, each in the experience
        list: Fenzacci (UAE), Sara (Abu Dhabi), VIN Wear (Shopify). */
     "Full-stack engineer based in Peshawar, <em>in production since 2017</em>. I led e-commerce development for a UAE trading company, built an AI voice agent for inbound sales calls, and automate a US Shopify store from paid order to print-ready draft. Available for freelance projects.",
-    "I started in 2017 through the CodeCamp bootcamp and academic work at Qurtuba University, where I took <em>first position</em> at the project exhibition. From 2019 to 2022 I freelanced remotely — <em>fifteen-plus Django and React builds</em>, Stripe and PayPal integrations, and automation that cut client operating costs by about a third.",
+    "I started in 2017 through the CodeCamp bootcamp and academic work at Qurtuba University, where I took <em>first position</em> at the project exhibition. From 2019 to 2022 I freelanced remotely — <em>fifteen-plus web builds</em>, Stripe and PayPal integrations, and automation that cut client operating costs by about a third.",
     "From 2023 to 2025 I led e-commerce development at <em>Fenzacci Trading L.L.C in the UAE</em> — a scalable backend with payment and inventory integrations, <em>90% faster page loads</em>, and deployments 80% quicker on CI/CD.",
     /* The story used to stop at 2025 and gesture vaguely at "more
        recently AI and voice systems" — while the Work section above it
        led with Sara and two named UK builds. A visitor reading both
        found three projects the biography never mentioned. */
-    "Since 2025 the frontier is AI and voice. <em>Sara</em>, a bilingual English and Gulf Arabic phone agent, quotes from a price list, remembers the call and takes bookings. In the UK, a skylight manufacturer sells through my <em>FastAPI and MySQL platform behind a Next.js 15 TypeScript storefront</em>, and a London façade engineering firm runs its site on Next.js and Tailwind.",
-    "The core of my work: e-commerce, custom APIs, AI voice agents and design-to-code delivery — with a React Native (Expo) workshop-booking app in development. Remote clients in the UAE, the UK and beyond.",
+    "From 2025 to 2026 I moved into AI and voice, and built <em>Sara</em>: a bilingual English and Gulf Arabic phone agent that quotes from a price list, remembers the call and takes bookings. In the UK, a skylight manufacturer sells through <em>a custom platform and storefront I built</em>, and a London façade engineering firm runs its website on my build.",
+    "The core of my work: e-commerce, custom APIs, AI voice agents and design-to-code delivery — with a mobile workshop-booking app in development. Remote clients in the UAE, the UK and beyond.",
   ],
   facts: [
     { label: "Name",        value: "Muhammad Sajjad" },

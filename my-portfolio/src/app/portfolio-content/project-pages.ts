@@ -8,57 +8,50 @@
 import type { StaticImageData } from "next/image";
 
 import zushap from "@/assets/builds/zushap.jpg";
-import zushapWide from "@/assets/builds/zushap-wide.jpg";
-import zushapFeed from "@/assets/builds/zushap-feed.jpg";
-import zushapStory from "@/assets/builds/zushap-story.jpg";
-import nexr from "@/assets/builds/nexr.jpg";
-import nexrWide from "@/assets/builds/nexr-wide.jpg";
-import nexrFeed from "@/assets/builds/nexr-feed.jpg";
-import nexrStory from "@/assets/builds/nexr-story.jpg";
-import nexrMLaptop from "@/assets/builds/nexr-m-laptop.jpg";
-import nexrMTablet from "@/assets/builds/nexr-m-tablet.jpg";
-import nexrMPhone from "@/assets/builds/nexr-m-phone.jpg";
+import zushapOpen from "@/assets/builds/cut/zushap.webp";
+import zushapTop from "@/assets/builds/case/zushap-top.webp";
+import zushapTopM from "@/assets/builds/case/zushap-topm.webp";
+import zushapDesktop from "@/assets/builds/case/zushap-desktop.jpg";
+import zushapTablet from "@/assets/builds/case/zushap-tablet.jpg";
+import zushapPhone from "@/assets/builds/case/zushap-phone.jpg";
 import sara from "@/assets/builds/sara.jpg";
-import saraAdminLaptop from "@/assets/builds/sara-admin-laptop.jpg";
-import saraAdminWide from "@/assets/builds/sara-admin-wide.jpg";
-import saraWide from "@/assets/builds/sara-wide.jpg";
-import saraFeed from "@/assets/builds/sara-feed.jpg";
-import saraStory from "@/assets/builds/sara-story.jpg";
+import saraOpen from "@/assets/builds/cut/sara.webp";
+import saraTop from "@/assets/builds/case/sara-top.webp";
+import saraTopM from "@/assets/builds/case/sara-topm.webp";
+import saraDesktop from "@/assets/builds/case/sara-desktop.jpg";
+import saraTablet from "@/assets/builds/case/sara-tablet.jpg";
+import saraPhone from "@/assets/builds/case/sara-phone.jpg";
 import madleen from "@/assets/builds/madleen.jpg";
-import madleenWide from "@/assets/builds/madleen-wide.jpg";
-import madleenFeed from "@/assets/builds/madleen-feed.jpg";
-import madleenStory from "@/assets/builds/madleen-story.jpg";
+import madleenOpen from "@/assets/builds/cut/madleen.webp";
+import madleenTop from "@/assets/builds/case/madleen-top.webp";
+import madleenTopM from "@/assets/builds/case/madleen-topm.webp";
+import madleenDesktop from "@/assets/builds/case/madleen-desktop.jpg";
+import madleenTablet from "@/assets/builds/case/madleen-tablet.jpg";
+import madleenPhone from "@/assets/builds/case/madleen-phone.jpg";
 import fenzacci from "@/assets/builds/fenzacci.jpg";
-import fenzacciFeed from "@/assets/builds/fenzacci-feed.jpg";
-import fenzacciPhones from "@/assets/builds/fenzacci-phones.jpg";
+import fenzacciOpen from "@/assets/builds/cut/fenzacci.webp";
+import fenzacciTop from "@/assets/builds/case/fenzacci-top.webp";
+import fenzacciTopM from "@/assets/builds/case/fenzacci-topm.webp";
+import fenzacciDesktop from "@/assets/builds/case/fenzacci-desktop.jpg";
+import fenzacciTablet from "@/assets/builds/case/fenzacci-tablet.jpg";
+import fenzacciPhone from "@/assets/builds/case/fenzacci-phone.jpg";
+import duomada from "@/assets/builds/duomada.jpg";
+import duomadaOpen from "@/assets/builds/cut/duomada.webp";
+import duomadaTop from "@/assets/builds/case/duomada-top.webp";
+import duomadaTopM from "@/assets/builds/case/duomada-topm.webp";
+import duomadaDesktop from "@/assets/builds/case/duomada-desktop.jpg";
+import duomadaTablet from "@/assets/builds/case/duomada-tablet.jpg";
+import duomadaPhone from "@/assets/builds/case/duomada-phone.jpg";
 import uktop from "@/assets/builds/uktop.jpg";
-import uktopWide from "@/assets/builds/uktop-wide.jpg";
-import uktopFeed from "@/assets/builds/uktop-feed.jpg";
-import uktopStory from "@/assets/builds/uktop-story.jpg";
+import uktopOpen from "@/assets/builds/cut/uktop.webp";
+import uktopTop from "@/assets/builds/case/uktop-top.webp";
+import uktopTopM from "@/assets/builds/case/uktop-topm.webp";
+import uktopDesktop from "@/assets/builds/case/uktop-desktop.jpg";
+import uktopTablet from "@/assets/builds/case/uktop-tablet.jpg";
+import uktopPhone from "@/assets/builds/case/uktop-phone.jpg";
 
-import zushapMLaptop from "@/assets/builds/zushap-m-laptop.jpg";
-import zushapMTablet from "@/assets/builds/zushap-m-tablet.jpg";
-import zushapMPhone from "@/assets/builds/zushap-m-phone.jpg";
-import madleenMLaptop from "@/assets/builds/madleen-m-laptop.jpg";
-import madleenMTablet from "@/assets/builds/madleen-m-tablet.jpg";
-import madleenMPhone from "@/assets/builds/madleen-m-phone.jpg";
-import fenzacciMLaptop from "@/assets/builds/fenzacci-m-laptop.jpg";
-import fenzacciMTablet from "@/assets/builds/fenzacci-m-tablet.jpg";
 
-import zushapFlowOverview from "@/assets/builds/flow/zushap-overview.jpg";
-import zushapFlow1 from "@/assets/builds/flow/zushap-step1.jpg";
-import zushapFlow2 from "@/assets/builds/flow/zushap-step2.jpg";
-import zushapFlow3 from "@/assets/builds/flow/zushap-step3.jpg";
-import zushapFlow4 from "@/assets/builds/flow/zushap-step4.jpg";
-import zushapFlow5 from "@/assets/builds/flow/zushap-step5.jpg";
-import zushapFlow6 from "@/assets/builds/flow/zushap-step6.jpg";
-import madleenFlowOverview from "@/assets/builds/flow/madleen-overview.jpg";
-import madleenFlow1 from "@/assets/builds/flow/madleen-step1.jpg";
-import madleenFlow2 from "@/assets/builds/flow/madleen-step2.jpg";
-import madleenFlow3 from "@/assets/builds/flow/madleen-step3.jpg";
-import madleenFlow4 from "@/assets/builds/flow/madleen-step4.jpg";
-import madleenFlow5 from "@/assets/builds/flow/madleen-step5.jpg";
-import madleenFlow6 from "@/assets/builds/flow/madleen-step6.jpg";
+
 
 export type ProjectPage = {
   slug: string;
@@ -75,23 +68,20 @@ export type ProjectPage = {
   notice?: string;
   site?: { label: string; href: string };
   cta?: string;
-  /* Set when the hero does not show a laptop, tablet and phone. */
-  heroAlt?: string;
-  /* Set when the wide image is not a selling image. */
-  wideAlt?: string;
+  heroAlt: string;
+  /* Short facts in a row under the opening picture. */
+  facts: { label: string; value: string }[];
   images: {
+    /* Flat picture, also used when the page is shared. */
     hero: StaticImageData;
-    /* Left out when a project has no wide selling image. */
-    wide?: StaticImageData;
-    feed: StaticImageData;
-    story: StaticImageData;
+    /* Cut-out monitor, tablet and phone, for the "next project" link. */
+    open: StaticImageData;
+    /* Opening picture with monitor, tablet and phone; topM is cut for phones. */
+    top: StaticImageData;
+    topM: StaticImageData;
   };
-  /* Mockups for the "On every screen" section: laptop first. */
-  screens?: StaticImageData[];
-  /* Admin section. These images carry their own sample data label. */
-  admin?: { lead: string; laptop: StaticImageData; wide: StaticImageData };
-  /* Purchase flow on angled phones. Flat screens are never published. */
-  flow?: { overview: StaticImageData; steps: StaticImageData[]; reel: string; poster: string };
+  /* One large picture per device, in this order, with a short text under it. */
+  views: Record<"desktop" | "tablet" | "phone", { title: string; grey: string; text: string; image: StaticImageData; alt: string }>;
   /* Each project keeps the colours of its own selling images. */
   colors: {
     hero: string;
@@ -118,7 +108,7 @@ export const projectPages: ProjectPage[] = [
   {
     slug: "zushap",
     name: "ZuShap",
-    label: "ZuShap, our own store build",
+    label: "Online fashion store, our own build",
     line: "Your own online store, ready in days.",
     summary:
       "A complete online fashion shop, working from the first search to checkout, with its own admin behind it to run products, categories, banners and menus. We build it, set it up and launch it. You pay once, it is fully yours, and it is ready in days with 3 months of free support.",
@@ -133,58 +123,50 @@ export const projectPages: ProjectPage[] = [
     ],
     details: [
       { label: "What's included", value: STORE_INCLUDED },
-      { label: "Tech", value: "Medusa backend and admin. Next.js storefront." },
     ],
     price: STORE_PRICE,
     cta: STORE_CTA,
-    images: { hero: zushap, wide: zushapWide, feed: zushapFeed, story: zushapStory },
-    screens: [zushapMLaptop, zushapMTablet, zushapMPhone],
-    flow: { overview: zushapFlowOverview, steps: [zushapFlow1, zushapFlow2, zushapFlow3, zushapFlow4, zushapFlow5, zushapFlow6], reel: "/flow/zushap-flow.mp4", poster: "/flow/zushap-flow.jpg" },
+    /* Home page and one product or page only, so the design cannot be copied (owner, 2026-12-12). */
+    heroAlt: "ZuShap on a desktop monitor, a tablet and a phone",
+    facts: [
+      { label: "Type", value: "Online fashion store" },
+      { label: "Built by", value: "Our own store build" },
+      { label: "Payment", value: "Pay once, it is fully yours" },
+      { label: "Support", value: "3 months free" },
+    ],
+    images: { hero: zushap, open: zushapOpen, top: zushapTop, topM: zushapTopM },
+    views: {
+      desktop: {
+        title: "Easy",
+        grey: "to buy",
+        text: "Size, price, delivery and the cart button stay together on one screen.",
+        image: zushapDesktop,
+        alt: "ZuShap product page on a desktop monitor",
+      },
+      tablet: {
+        title: "Easy",
+        grey: "to find",
+        text: "Search, categories and new arrivals are all on the first screen.",
+        image: zushapTablet,
+        alt: "ZuShap home page on a tablet",
+      },
+      phone: {
+        title: "The full store,",
+        grey: "on a phone",
+        text: "Shoppers browse and buy with one hand, and checkout takes cash on delivery.",
+        image: zushapPhone,
+        alt: "ZuShap home page and product page on two phones",
+      },
+    },
     colors: {
-      hero: "#5b1320",
-      onHero: "#f6ecdf",
+      hero: "#ececef",
+      onHero: "#1d1d1f",
       heroAccent: "#e8b4a6",
       page: "#f6ecdf",
       ink: "#2a0a10",
       key: "#8a1c30",
       band: "#2f0a12",
       onBand: "#f6ecdf",
-    },
-  },
-  {
-    /* Nexr replaces VIN Wear in this slot (owner, 2026-11-15). Text from copy_review/nexr.json. */
-    slug: "nexr",
-    name: "Nexr",
-    label: "Fashion store, Pakistan",
-    line: "Your fashion brand, online in days.",
-    summary:
-      "A complete fashion store that looks like the big brands: a size guide on every product, cash on delivery, standard or express delivery and coupons in the cart, with layouts for desktop, tablet and phone. We build it for you, you pay once, and it is ready in days.",
-    features: [
-      "Full-width banner carousel and category circles",
-      "Category pages with chips, sort and filter",
-      "Product page with size choice and size guide",
-      "Slide-in mini-cart",
-      "Cart with coupon code and delivery dates",
-      "Checkout with standard or express delivery and cash on delivery",
-      "Layouts for desktop, tablet and phone",
-    ],
-    details: [
-      { label: "What's included", value: STORE_INCLUDED },
-      { label: "Tech", value: "Medusa backend and admin. Next.js storefront." },
-    ],
-    price: STORE_PRICE,
-    cta: STORE_CTA,
-    images: { hero: nexr, wide: nexrWide, feed: nexrFeed, story: nexrStory },
-    screens: [nexrMLaptop, nexrMTablet, nexrMPhone],
-    colors: {
-      hero: "#111111",
-      onHero: "#f4f4f2",
-      heroAccent: "#ff8a8f",
-      page: "#f4f4f2",
-      ink: "#111111",
-      key: "#d0141d",
-      band: "#111111",
-      onBand: "#f4f4f2",
     },
   },
   {
@@ -214,17 +196,42 @@ export const projectPages: ProjectPage[] = [
       small: "You pay your own running costs directly: phone line and minutes, speech, AI model and hosting.",
     },
     notice: "Admin: real interface, sample data. Call screens: real interface, not a real call.",
-    heroAlt: "Sara admin console shown on a laptop, tablet and phone, with sample data",
     cta: STORE_CTA,
-    images: { hero: sara, wide: saraWide, feed: saraFeed, story: saraStory },
-    admin: {
-      lead: "Analytics, call logs, bookings and contacts, all in one console. Real admin interface, sample data.",
-      laptop: saraAdminLaptop,
-      wide: saraAdminWide,
+    /* Home page and one product or page only, so the design cannot be copied (owner, 2026-12-12). */
+    heroAlt: "Sara on a desktop monitor, a tablet and a phone, with sample data",
+    facts: [
+      { label: "Type", value: "AI voice agent" },
+      { label: "Languages", value: "English and Gulf Arabic" },
+      { label: "Testing", value: "2,428 automated engine tests passing" },
+      { label: "Support", value: "3 months free" },
+    ],
+    images: { hero: sara, open: saraOpen, top: saraTop, topM: saraTopM },
+    views: {
+      desktop: {
+        title: "Every call",
+        grey: "in one place",
+        text: "The owner sees calls, bookings and results in one console. The screen shows sample data.",
+        image: saraDesktop,
+        alt: "Sara bookings with sample data on a desktop monitor",
+      },
+      tablet: {
+        title: "Results",
+        grey: "at a glance",
+        text: "Calls and results on a tablet, away from the desk. Sample data.",
+        image: saraTablet,
+        alt: "Sara analytics with sample data on a tablet",
+      },
+      phone: {
+        title: "She picks up",
+        grey: "and listens",
+        text: "Sara talks with the caller in their own language and answers from your price list.",
+        image: saraPhone,
+        alt: "Sara call screens on two phones",
+      },
     },
     colors: {
-      hero: "#0b0d12",
-      onHero: "#e9eef5",
+      hero: "#ececef",
+      onHero: "#1d1d1f",
       heroAccent: "#ff5a3c",
       page: "#e9eef5",
       ink: "#0b0d12",
@@ -253,16 +260,44 @@ export const projectPages: ProjectPage[] = [
     ],
     details: [
       { label: "What's included", value: STORE_INCLUDED },
-      { label: "Tech", value: "Next.js storefront. Medusa v2 backend. Postgres." },
     ],
     price: STORE_PRICE,
     cta: STORE_CTA,
-    images: { hero: madleen, wide: madleenWide, feed: madleenFeed, story: madleenStory },
-    screens: [madleenMLaptop, madleenMTablet, madleenMPhone],
-    flow: { overview: madleenFlowOverview, steps: [madleenFlow1, madleenFlow2, madleenFlow3, madleenFlow4, madleenFlow5, madleenFlow6], reel: "/flow/madleen-flow.mp4", poster: "/flow/madleen-flow.jpg" },
+    /* Home page and one product or page only, so the design cannot be copied (owner, 2026-12-12). */
+    heroAlt: "Madleen on a desktop monitor, a tablet and a phone",
+    facts: [
+      { label: "Type", value: "Online fashion store" },
+      { label: "Built for", value: "A fashion client" },
+      { label: "Payment", value: "Cash on delivery" },
+      { label: "Support", value: "3 months free" },
+    ],
+    images: { hero: madleen, open: madleenOpen, top: madleenTop, topM: madleenTopM },
+    views: {
+      desktop: {
+        title: "A big catalogue,",
+        grey: "easy to browse",
+        text: "Dresses, abayas, bags and shoes, with search, filters and sorting to get to the right one.",
+        image: madleenDesktop,
+        alt: "Madleen collections on a desktop monitor",
+      },
+      tablet: {
+        title: "Offers first,",
+        grey: "then categories",
+        text: "The banners lead straight into the categories and the new arrivals.",
+        image: madleenTablet,
+        alt: "Madleen home page on a tablet",
+      },
+      phone: {
+        title: "From dress",
+        grey: "to cart",
+        text: "The photo, the size and the cart button are on one phone screen.",
+        image: madleenPhone,
+        alt: "Madleen home page and product page on two phones",
+      },
+    },
     colors: {
-      hero: "#ffe600",
-      onHero: "#14140f",
+      hero: "#ececef",
+      onHero: "#1d1d1f",
       heroAccent: "#1d2b9e",
       page: "#fffcee",
       ink: "#14140f",
@@ -277,7 +312,7 @@ export const projectPages: ProjectPage[] = [
     label: "Custom fashion store, UAE",
     line: "Built around the product.",
     summary:
-      "A custom online fashion store for the UAE, with a React and Redux storefront on a Django REST API, built so the product photos do the work.",
+      "A custom online fashion store for the UAE, with a fast custom storefront and its own back office, built so the product photos do the work.",
     features: [
       "Live search suggestions while typing",
       "Category and sub-category listings",
@@ -285,21 +320,48 @@ export const projectPages: ProjectPage[] = [
       "Add to cart with cart count",
       "Cart with quantity and totals",
       "Layout made for phones",
-      "Django admin for products",
+      "Admin for products",
     ],
     details: [
-      { label: "My role", value: "E-Commerce Development Lead, 2023 to 2025." },
       { label: "In this build", value: "Storefront, live search, cart and product admin." },
-      { label: "Tech", value: "Django REST API. React and Redux storefront. MySQL." },
     ],
     price: { headline: "Custom online stores.", sub: "Tell us what you need." },
     cta: "Tell us what you need.",
-    heroAlt: "Fenzacci shown on a laptop, tablet and phone",
-    images: { hero: fenzacci, feed: fenzacciFeed, story: fenzacciPhones },
-    screens: [fenzacciMLaptop, fenzacciMTablet],
+    /* Home page and one product or page only, so the design cannot be copied (owner, 2026-12-12). */
+    heroAlt: "Fenzacci on a desktop monitor, a tablet and a phone",
+    facts: [
+      { label: "Type", value: "Custom fashion store" },
+      { label: "Market", value: "UAE" },
+      { label: "My role", value: "E-Commerce Development Lead" },
+      { label: "Years", value: "2023 to 2025" },
+    ],
+    images: { hero: fenzacci, open: fenzacciOpen, top: fenzacciTop, topM: fenzacciTopM },
+    views: {
+      desktop: {
+        title: "The photos",
+        grey: "do the work",
+        text: "Large pictures lead every page, with the filters quietly at the side.",
+        image: fenzacciDesktop,
+        alt: "Fenzacci dresses page on a desktop monitor",
+      },
+      tablet: {
+        title: "The new edit",
+        grey: "up front",
+        text: "The home page opens on the latest edit, then the categories.",
+        image: fenzacciTablet,
+        alt: "Fenzacci home page on a tablet",
+      },
+      phone: {
+        title: "Made",
+        grey: "for phones",
+        text: "Categories, sorting and filters are all within reach of a thumb.",
+        image: fenzacciPhone,
+        alt: "Fenzacci home page and dresses page on two phones",
+      },
+    },
     colors: {
-      hero: "#0f3f35",
-      onHero: "#f3eee3",
+      hero: "#ececef",
+      onHero: "#1d1d1f",
       heroAccent: "#d9b45b",
       page: "#f3eee3",
       ink: "#12241f",
@@ -309,31 +371,125 @@ export const projectPages: ProjectPage[] = [
     },
   },
   {
+    slug: "duomada",
+    name: "Duomada",
+    label: "Skylight company website, UK",
+    line: "Daylight, designed.",
+    summary:
+      "A website for a UK skylight and rooflight company, built so the architecture carries the page. Visitors move from full-screen images into skylight collections, category pages and a page for each product, and enquiries come through a contact form.",
+    features: [
+      "Full-screen hero images",
+      "Skylight collections and category pages",
+      "Product pages with a request a quote button",
+      "Systems, custom design and why-us pages",
+      "Contact page with enquiry form",
+      "Layouts for desktop, tablet and phone",
+    ],
+    details: [
+      { label: "In this build", value: "Home, collections, categories, products, systems, custom design, about and contact pages." },
+    ],
+    price: { headline: "Custom business websites.", sub: "Tell us what you need." },
+    site: { label: "Visit site", href: "https://duomada.co.uk" },
+    cta: "Tell us what you need.",
+    /* Home page and one product or page only, so the design cannot be copied (owner, 2026-12-12). */
+    heroAlt: "Duomada on a desktop monitor, a tablet and a phone",
+    facts: [
+      { label: "Type", value: "Business website" },
+      { label: "Client", value: "Skylight company" },
+      { label: "Market", value: "UK" },
+      { label: "Live at", value: "duomada.co.uk" },
+    ],
+    images: { hero: duomada, open: duomadaOpen, top: duomadaTop, topM: duomadaTopM },
+    views: {
+      desktop: {
+        title: "The architecture",
+        grey: "leads",
+        text: "Full-screen images open each page, then take visitors into the collections.",
+        image: duomadaDesktop,
+        alt: "Duomada home page on a desktop monitor",
+      },
+      tablet: {
+        title: "Pictures and details",
+        grey: "side by side",
+        text: "Every product has its own page, with the quote button beside the picture.",
+        image: duomadaTablet,
+        alt: "Duomada product page on a tablet",
+      },
+      phone: {
+        title: "From looking",
+        grey: "to asking",
+        text: "The quote button stays in reach on a phone.",
+        image: duomadaPhone,
+        alt: "Duomada home page and product page on two phones",
+      },
+    },
+    colors: {
+      hero: "#ececef",
+      onHero: "#1d1d1f",
+      heroAccent: "#a8262b",
+      page: "#f4f2ee",
+      ink: "#17212b",
+      key: "#a8262b",
+      band: "#23476b",
+      onBand: "#ffffff",
+    },
+  },
+  {
     slug: "uktop",
     name: "UK Top",
     label: "Custom business website",
     line: "Your best work, shown properly.",
     summary:
-      "A business website for a London facade and glazing company, built to show finished work first, with filter tabs, a case study for every project, a full set of system pages and an enquiry form.",
+      "A business website for a London facade and glazing company, built to show finished work first, with a page for every project, six product ranges and an enquiry form.",
     features: [
       "Home hero carousel",
-      "Project filter tabs",
-      "Case study pages from each project card",
-      "Systems index and system pages",
+      "Project pages with a full-screen photo view",
+      "Client, architect and key features for each project",
+      "Products menu with six ranges",
       "Contact page with enquiry form",
       "Layouts for desktop, tablet and phone",
     ],
     details: [
-      { label: "In this build", value: "Home, projects, case studies, systems, about and contact pages." },
-      { label: "Tech", value: "Next.js. Content kept in static files." },
+      { label: "In this build", value: "Home, projects, project pages, products, about and contact pages." },
     ],
     price: { headline: "Custom business websites.", sub: "Tell us what you need." },
     site: { label: "Visit site", href: "https://www.uktop.eu" },
     cta: "Tell us what you need.",
-    images: { hero: uktop, wide: uktopWide, feed: uktopFeed, story: uktopStory },
+    /* Home page and one product or page only, so the design cannot be copied (owner, 2026-12-12). */
+    heroAlt: "UK Top on a desktop monitor, a tablet and a phone",
+    facts: [
+      { label: "Type", value: "Business website" },
+      { label: "Client", value: "Facade and glazing company" },
+      { label: "Market", value: "London, UK" },
+      { label: "Live at", value: "uktop.eu" },
+    ],
+    images: { hero: uktop, open: uktopOpen, top: uktopTop, topM: uktopTopM },
+    views: {
+      desktop: {
+        title: "Finished work",
+        grey: "first",
+        text: "Every project has its own page, with photos, client, architect and key features.",
+        image: uktopDesktop,
+        alt: "UK Top project page on a desktop monitor",
+      },
+      tablet: {
+        title: "A strong",
+        grey: "first view",
+        text: "The home page opens on the products, each shown in a real building.",
+        image: uktopTablet,
+        alt: "UK Top home page on a tablet",
+      },
+      phone: {
+        title: "Every project",
+        grey: "in your hand",
+        text: "Museums, schools, offices and private houses, easy to look through.",
+        image: uktopPhone,
+        alt: "UK Top home page and selected work on two phones",
+      },
+    },
     colors: {
-      hero: "#1c2c44",
-      onHero: "#f1f2ee",
+      hero: "#ececef",
+      onHero: "#1d1d1f",
       heroAccent: "#a8c5ff",
       page: "#f1f2ee",
       ink: "#141c28",

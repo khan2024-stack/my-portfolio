@@ -1,7 +1,8 @@
 import type { CSSProperties } from "react";
 import type { Metadata } from "next";
-import { Bricolage_Grotesque, Instrument_Serif } from "next/font/google";
-import Image from "next/image";
+/* Fonts are kept in the project, so dev and builds never depend on Google (2026-12-12). */
+import localFont from "next/font/local";
+import Image, { getImageProps } from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { contact } from "@/app/portfolio-content/site-content";
@@ -12,19 +13,8 @@ import "./project-page.css";
 
 /* These pages carry the look of the selling images, not the site's own
    headings, so each project reads as its own piece of work. */
-const display = Bricolage_Grotesque({
-  variable: "--pj-display",
-  subsets: ["latin"],
-  weight: ["500", "700"],
-  display: "swap",
-});
-const serif = Instrument_Serif({
-  variable: "--pj-serif",
-  subsets: ["latin"],
-  weight: "400",
-  style: "italic",
-  display: "swap",
-});
+const display = localFont({ src: "../../../../assets/fonts/bricolage-grotesque.woff2", variable: "--pj-display", weight: "500 700", display: "swap" });
+const serif = localFont({ src: "../../../../assets/fonts/instrument-serif-italic.woff2", variable: "--pj-serif", weight: "400", style: "italic", display: "swap" });
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -91,215 +81,120 @@ export default async function ProjectPage({ params }: Props) {
     "--pj-on-band": c.onBand,
   } as CSSProperties;
 
+  const sizes = "(max-width: 760px) 100vw, 1500px";
+  const alt = p.heroAlt;
+  /* Phones get their own cut of the opening picture, with bigger devices. */
+  const { props: top } = getImageProps({ src: p.images.top, alt, sizes, priority: true });
+  const { props: topM } = getImageProps({ src: p.images.topM, alt, sizes, priority: true });
+
   return (
-    <article className={`pj ${display.variable} ${serif.variable}`} style={style}>
+    <article className={`pj pjc ${display.variable} ${serif.variable}`} style={style}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(projectJsonLd(p)) }}
       />
-      <header className="pj-hero">
-        <div className="pj-hero__txt">
-          <Link className="pj-back" href="/work">
-            <span aria-hidden="true">&#8592;</span> All work
-          </Link>
-          <p className="pj-label">{p.label}</p>
+
+      <div className="pjc-stage">
+        <Link className="pj-back" href="/work">
+          <span aria-hidden="true">&#8592;</span> All work
+        </Link>
+        <picture>
+          <source media="(max-width: 760px)" srcSet={topM.srcSet} sizes="100vw" width={topM.width} height={topM.height} />
+          <img {...top} alt={alt} />
+        </picture>
+      </div>
+
+      <header className="pjc-top">
+        <div>
           <h1>{p.name}</h1>
-          <p className="pj-line">{p.line}</p>
-          <p className="pj-sum">{p.summary}</p>
-          <div className="pj-actions">
-            {p.price ? (
-              <a className="pj-btn" href={whatsapp} target="_blank" rel="noopener noreferrer">
-                Talk to us <span aria-hidden="true">&#8599;</span>
-              </a>
-            ) : null}
+          <p className="pjc-line">{p.line}</p>
+        </div>
+        <div className="pjc-top__r">
+          <p>{p.summary}</p>
+          <div className="pjc-acts">
+            <a className="pj-btn" href={whatsapp} target="_blank" rel="noopener noreferrer">
+              Talk to us <span aria-hidden="true">&#8599;</span>
+            </a>
             {p.site ? (
               <a className="pj-btn pj-btn--ghost" href={p.site.href} target="_blank" rel="noopener noreferrer">
                 {p.site.label} <span aria-hidden="true">&#8599;</span>
               </a>
             ) : null}
           </div>
-        </div>
-        <div className="pj-hero__art">
-          <Image
-            src={p.images.hero}
-            alt={p.heroAlt ?? `${p.name} shown on a laptop, tablet and phone`}
-            placeholder="blur"
-            priority
-            sizes="(max-width: 900px) 100vw, 60vw"
-          />
-          {p.notice ? <p className="pj-notice">{p.notice}</p> : null}
+          {p.notice ? <p className="pjc-note">{p.notice}</p> : null}
         </div>
       </header>
 
-      {p.screens ? (
-        <section className="pj-sec">
-          <h2 className="pj-head">
-            On every <em>screen</em>
-          </h2>
-          <div className={p.screens.length === 3 ? "pj-screens pj-screens--three" : "pj-screens"}>
-            {p.screens.map((s, i) => (
+      <dl className="pjc-facts">
+        {p.facts.map((f) => (
+          <div key={f.label}>
+            <dt>{f.label}</dt>
+            <dd>{f.value}</dd>
+          </div>
+        ))}
+      </dl>
+
+      <div className="pjc-views">
+        {(["desktop", "tablet", "phone"] as const).map((k) => {
+          const v = p.views[k];
+          return (
+            <section className={`pjc-view pjc-view--${k}`} key={k}>
               <Image
-                className="pj-shot"
-                key={s.src}
-                src={s}
-                alt={`${p.name} on ${["a laptop", "a tablet", "two phones"][i]}`}
+                src={v.image}
+                alt={v.alt}
                 placeholder="blur"
-                sizes="(max-width: 760px) 100vw, (max-width: 1300px) 80vw, 1240px"
+                sizes={k === "desktop" ? "(max-width: 1240px) 100vw, 1200px" : "(max-width: 760px) 100vw, 600px"}
               />
-            ))}
-          </div>
-        </section>
-      ) : null}
-
-      <section className="pj-sec">
-        <h2 className="pj-head">
-          At a <em>glance</em>
-        </h2>
-        {p.images.wide ? (
-          <Image
-            className="pj-shot"
-            src={p.images.wide}
-            alt={p.wideAlt ?? `${p.name} selling image: features and what's included`}
-            placeholder="blur"
-            sizes="(max-width: 1300px) 100vw, 1240px"
-          />
-        ) : null}
-        <div className={p.images.feed.height === p.images.story.height ? "pj-pair pj-pair--even" : "pj-pair"}>
-          <Image
-            className="pj-shot"
-            src={p.images.feed}
-            alt={`${p.name} selling image for a social feed`}
-            placeholder="blur"
-            sizes="(max-width: 760px) 100vw, 56vw"
-          />
-          <Image
-            className="pj-shot"
-            src={p.images.story}
-            alt={`${p.name} selling image for a phone story`}
-            placeholder="blur"
-            sizes="(max-width: 760px) 100vw, 36vw"
-          />
-        </div>
-      </section>
-
-      {p.admin ? (
-        <section className="pj-sec">
-          <h2 className="pj-head">
-            The <em>admin</em>
-          </h2>
-          <p className="pj-flow__lead">{p.admin.lead}</p>
-          <Image
-            className="pj-shot"
-            src={p.admin.laptop}
-            alt={`${p.name} admin analytics on a laptop, with sample data`}
-            placeholder="blur"
-            sizes="(max-width: 1300px) 100vw, 1240px"
-          />
-          <Image
-            className="pj-shot pj-admin__wide"
-            src={p.admin.wide}
-            alt={`${p.name} admin features, with sample data`}
-            placeholder="blur"
-            sizes="(max-width: 1300px) 100vw, 1240px"
-          />
-        </section>
-      ) : null}
-
-      {p.flow ? (
-        <section className="pj-sec">
-          <h2 className="pj-head">
-            The purchase <em>flow</em>
-          </h2>
-          <p className="pj-flow__lead">From product to order placed, every step on a phone.</p>
-          <Image
-            className="pj-shot pj-flow__overview"
-            src={p.flow.overview}
-            alt={`${p.name} purchase flow: add to cart, mini-cart, cart, checkout, delivery and payment, order success`}
-            placeholder="blur"
-            sizes="(max-width: 1300px) 100vw, 1240px"
-          />
-          <div className="pj-flow">
-            <video
-              className="pj-flow__reel"
-              src={p.flow.reel}
-              controls
-              muted
-              playsInline
-              preload="none"
-              poster={p.flow.poster}
-              aria-label={`${p.name} purchase flow video on a phone`}
-            />
-            <div className="pj-flow__steps">
-              {p.flow.steps.map((s, i) => (
-                <Image
-                  className="pj-shot"
-                  key={s.src}
-                  src={s}
-                  alt={`${p.name} purchase flow, step ${i + 1} of ${p.flow!.steps.length}`}
-                  placeholder="blur"
-                  sizes="(max-width: 680px) 80vw, (max-width: 1000px) 33vw, 22vw"
-                />
-              ))}
-            </div>
-          </div>
-        </section>
-      ) : null}
-
-      <section className="pj-sec pj-info">
-        <div>
-          <h2 className="pj-head">
-            What it <em>does</em>
-          </h2>
-          <ol className="pj-feats">
-            {p.features.map((f) => (
-              <li key={f}>{f}</li>
-            ))}
-          </ol>
-        </div>
-        <div className="pj-details">
-          <h2 className="pj-head">
-            The <em>details</em>
-          </h2>
-          <dl>
-            {p.details.map((d) => (
-              <div key={d.label}>
-                <dt>{d.label}</dt>
-                <dd>{d.value}</dd>
+              <div>
+                <h2>
+                  {v.title} <em>{v.grey}</em>
+                </h2>
+                <p>{v.text}</p>
               </div>
-            ))}
-          </dl>
-        </div>
+            </section>
+          );
+        })}
+      </div>
+
+      <section className="pjc-also">
+        <h2>
+          Main <em>features</em>
+        </h2>
+        <ul>
+          {p.features.map((f) => (
+            <li key={f}>{f}</li>
+          ))}
+        </ul>
+        <dl>
+          {p.details.map((d) => (
+            <div key={d.label}>
+              <dt>{d.label}</dt>
+              <dd>{d.value}</dd>
+            </div>
+          ))}
+        </dl>
       </section>
 
-      {p.price ? (
-        <section className="pj-band">
-          <div>
-            <p className="pj-price">{p.price.headline}</p>
-            {p.price.sub ? <p className="pj-price__sub">{p.price.sub}</p> : null}
-            {p.price.small ? <p className="pj-price__small">{p.price.small}</p> : null}
-          </div>
-          <div className="pj-band__go">
-            <p>{p.cta}</p>
-            <a className="pj-btn pj-btn--band" href={whatsapp} target="_blank" rel="noopener noreferrer">
-              Chat on WhatsApp <span aria-hidden="true">&#8599;</span>
-            </a>
-          </div>
+      <div className="pjc-end">
+        <section className="pjc-talk">
+          <h2>{p.price?.headline ?? "Talk to us"}</h2>
+          {p.price?.sub && p.price.sub !== p.cta ? <p>{p.price.sub}</p> : null}
+          <p>{p.cta}</p>
+          <a className="pj-btn" href={whatsapp} target="_blank" rel="noopener noreferrer">
+            Chat on WhatsApp <span aria-hidden="true">&#8599;</span>
+          </a>
+          {p.price?.small ? <small>{p.price.small}</small> : null}
         </section>
-      ) : p.status ? (
-        <section className="pj-band">
-          <div>
-            <p className="pj-price">{p.status.headline}</p>
-            <p className="pj-price__sub">{p.status.sub}</p>
-          </div>
-        </section>
-      ) : null}
-
-      <Link className="pj-next" href={`/work/${next.slug}`}>
-        <span>Next project</span>
-        <b>
-          {next.name} <span aria-hidden="true">&#8594;</span>
-        </b>
-      </Link>
+        <Link className="pjc-next" href={`/work/${next.slug}`}>
+          <span className="pjc-next__t">
+            <span>Next project</span>
+            <b>
+              {next.name} <span aria-hidden="true">&#8594;</span>
+            </b>
+          </span>
+          <Image src={next.images.open} alt="" sizes="(max-width: 900px) 90vw, 560px" />
+        </Link>
+      </div>
     </article>
   );
 }
