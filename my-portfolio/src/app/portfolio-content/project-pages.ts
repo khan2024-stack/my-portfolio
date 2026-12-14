@@ -437,7 +437,7 @@ export const projectPages: ProjectPage[] = [
     slug: "duomada",
     name: "Duomada",
     label: "Skylight company website, UK",
-    line: "Daylight, designed.",
+    line: "Light, perfectly composed.",
     summary:
       "A website for a UK skylight and rooflight company, built so the architecture carries the page. Visitors move from full-screen images into skylight collections, category pages and a page for each product, and enquiries come through a contact form.",
     features: [
