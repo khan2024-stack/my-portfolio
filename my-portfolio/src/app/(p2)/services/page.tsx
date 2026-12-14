@@ -5,7 +5,7 @@ import { pageMeta } from "@/app/portfolio-content/seo";
 import { processSteps, services } from "@/app/portfolio-content/site-content";
 import svcWeb from "@/assets/services/fit/web-platforms-v10.jpg";
 import svcVoice from "@/assets/services/fit/ai-voice-v10.jpg";
-import svcAuto from "@/assets/services/fit/automation-v10.jpg";
+import svcAuto from "@/assets/services/fit/automation-v11.jpg";
 import svcCare from "@/assets/services/fit/management-v10.jpg";
 import { CtaEnd, ICON, PageHead, Pricing, SecHead, Svg } from "../_parts/light/kit";
 
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
 const ALT: Record<string, string> = {
   "Web Platforms": "ZuShap store on a desktop monitor, a tablet and a phone",
   "AI & Voice Systems": "Sara voice agent: call screens on two phones and the knowledge base on a tablet, with sample data",
-  "Automation & Infrastructure": "VIN Wear store on a desktop monitor, its cart on a tablet and a placed order on a phone",
+  "Automation & Infrastructure": "VIN Wear store on a desktop monitor, its home page on a tablet and the cart on a phone",
   "Management & Support": "Sara admin console on a desktop monitor, a tablet and a phone, with sample data",
 };
 const IMG: Record<string, StaticImageData> = {

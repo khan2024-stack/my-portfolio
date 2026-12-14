@@ -486,6 +486,7 @@ const cardMeta: Record<string, { category: string; tech: string }> = {
   sara: { category: "AI voice agent · English and Gulf Arabic", tech: "Voice AI · Admin console" },
   madleen: { category: "Online fashion store", tech: "Storefront · Admin panel" },
   fenzacci: { category: "Custom fashion store · UAE", tech: "Custom storefront · Admin panel" },
+  vinwear: { category: "Clothing store · USA", tech: "Storefront · Order automation" },
   duomada: { category: "Skylight company website · UK", tech: "Business website · Product catalogue" },
   uktop: { category: "Business website · UK", tech: "Business website" },
 };
@@ -504,11 +505,6 @@ export const projects: Project[] = projectPages.map((p) => ({
 
 /* Earlier work: text only. */
 export const earlierWork: { title: string; category: string; body: string; href?: string }[] = [
-  {
-    title: "VIN Wear Automations",
-    category: "Shopify automation · USA",
-    body: "A Python service that turns each paid Shopify order into a Printful draft with the numbered tag on the sleeve, in about 15 seconds.",
-  },
   {
     title: "Multi-Filter Retail Store",
     category: "E-commerce store",

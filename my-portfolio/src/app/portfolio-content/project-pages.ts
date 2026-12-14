@@ -35,6 +35,13 @@ import fenzacciTopM from "@/assets/builds/case/fenzacci-topm.webp";
 import fenzacciDesktop from "@/assets/builds/case/fenzacci-desktop.jpg";
 import fenzacciTablet from "@/assets/builds/case/fenzacci-tablet.jpg";
 import fenzacciPhone from "@/assets/builds/case/fenzacci-phone.jpg";
+import vinwear from "@/assets/builds/vinwear.jpg";
+import vinwearOpen from "@/assets/builds/cut/vinwear.webp";
+import vinwearTop from "@/assets/builds/case/vinwear-top.webp";
+import vinwearTopM from "@/assets/builds/case/vinwear-topm.webp";
+import vinwearDesktop from "@/assets/builds/case/vinwear-desktop.jpg";
+import vinwearTablet from "@/assets/builds/case/vinwear-tablet.jpg";
+import vinwearPhone from "@/assets/builds/case/vinwear-phone.jpg";
 import duomada from "@/assets/builds/duomada.jpg";
 import duomadaOpen from "@/assets/builds/cut/duomada.webp";
 import duomadaTop from "@/assets/builds/case/duomada-top.webp";
@@ -368,6 +375,71 @@ export const projectPages: ProjectPage[] = [
       key: "#0f5a48",
       band: "#0f3f35",
       onBand: "#f3eee3",
+    },
+  },
+  {
+    slug: "vinwear",
+    name: "VIN Wear",
+    label: "Clothing store and order automation, USA",
+    line: "Every garment, its own number.",
+    summary:
+      "A car-culture clothing store for a client in the USA, where every garment carries its own registration number. The order automation is live: each paid order becomes a print-ready draft, with the number on the sleeve, in about 15 seconds. The new store shown here is still being built.",
+    features: [
+      "Paid orders turned into print-ready drafts",
+      "Registration number placed on every order",
+      "Live search suggestions while typing",
+      "Category pages with a filter panel",
+      "Garment, colour and size choice",
+      "Add to cart with slide-in mini-cart",
+      "Checkout with delivery choice",
+    ],
+    details: [
+      { label: "In this build", value: "Order automation, product pages, search, filters, cart and checkout." },
+    ],
+    price: { headline: "Orders without the manual work.", sub: "From paid order to print-ready draft." },
+    cta: "Tell us what you still do by hand.",
+    /* Home page and one product only, so the design cannot be copied (owner, 2026-12-12).
+       The automation is live; the new storefront is not, so the page says so. */
+    heroAlt: "VIN Wear on a desktop monitor, a tablet and a phone",
+    facts: [
+      { label: "Type", value: "Car-culture clothing store" },
+      { label: "Market", value: "USA" },
+      { label: "Order automation", value: "Live since September 2026" },
+      { label: "New store", value: "In progress" },
+    ],
+    images: { hero: vinwear, open: vinwearOpen, top: vinwearTop, topM: vinwearTopM },
+    views: {
+      desktop: {
+        title: "One product,",
+        grey: "every choice",
+        text: "Photos, price, style and the cart button stay together on one screen.",
+        image: vinwearDesktop,
+        alt: "VIN Wear cap page on a desktop monitor",
+      },
+      tablet: {
+        title: "The artwork",
+        grey: "leads",
+        text: "The home page opens on the latest designs, then every category.",
+        image: vinwearTablet,
+        alt: "VIN Wear home page on a tablet",
+      },
+      phone: {
+        title: "Made",
+        grey: "for one hand",
+        text: "The menu and the cart button stay at the bottom, close to the thumb.",
+        image: vinwearPhone,
+        alt: "VIN Wear home page and cap page on two phones",
+      },
+    },
+    colors: {
+      hero: "#ececef",
+      onHero: "#1d1d1f",
+      heroAccent: "#f39200",
+      page: "#f4f4f6",
+      ink: "#1d1d1f",
+      key: "#1d1d1f",
+      band: "#1d1d1f",
+      onBand: "#f4f4f6",
     },
   },
   {

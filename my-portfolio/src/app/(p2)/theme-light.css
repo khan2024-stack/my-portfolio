@@ -1098,3 +1098,19 @@ html body .p2 .lx .lx-wk__im img { width: 90% !important; transform: translate(-
 html body .p2 .lx .lx-wk:hover .lx-wk__im img { transform: translate(-1.8%, 2.5%) scale(1.02); }
 html body .p2 .lx .lx-wk__im .lx-go { top: 8px; right: 8px; width: 30px; height: 30px; min-width: 0; font-size: 13px; }
 html body .p2 .lx .lx-feat__im img { width: 93% !important; }
+
+/* Work page: when the last card would sit alone in its row, the first
+   project becomes one wide card with its picture beside the text. */
+@media (min-width: 1001px) {
+  html body .p2 .lx #work.lx-after-ph .lx-wk:first-child:nth-last-child(3n + 1) { grid-column: 1 / -1; display: grid; grid-template-columns: 1.35fr 1fr; align-items: center; }
+  html body .p2 .lx #work.lx-after-ph .lx-wk:first-child:nth-last-child(3n + 1) .lx-wk__im { margin: 8px; aspect-ratio: 16 / 9; }
+  html body .p2 .lx #work.lx-after-ph .lx-wk:first-child:nth-last-child(3n + 1) .lx-wk__bd { padding: 32px 48px !important; }
+  html body .p2 .lx #work.lx-after-ph .lx-wk:first-child:nth-last-child(3n + 1) h3 { font-size: 34px !important; }
+  html body .p2 .lx #work.lx-after-ph .lx-wk:first-child:nth-last-child(3n + 1) p { font-size: 16px; flex: none; margin: 10px 0 20px !important; }
+}
+@media (min-width: 681px) and (max-width: 1000px) {
+  html body .p2 .lx #work.lx-after-ph .lx-wk:first-child:nth-last-child(2n + 1) { grid-column: 1 / -1; }
+}
+
+/* Tablet: space between the FAQ button and the list under it. */
+@media (min-width: 681px) and (max-width: 1000px) { html body .p2 .lx .lx-faq { row-gap: 28px !important; } }

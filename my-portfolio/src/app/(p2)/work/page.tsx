@@ -47,7 +47,7 @@ export default function P2Work() {
 
       <section className="lx-sec lx-wrap" id="earlier">
         <SecHead eb="Earlier work" title="Also built" text="Smaller and earlier projects that don’t have their own page." />
-        <div className="lx-two lx-two--3">
+        <div className="lx-two">
           {earlierWork.map((w) => (
             <div key={w.title} className="lx-tile lx-ew">
               <span className="lx-eb">{w.category}</span>

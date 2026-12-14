@@ -11,10 +11,9 @@ import {
 } from "@/app/portfolio-content/site-content";
 import { projectPages } from "@/app/portfolio-content/project-pages";
 import { CUT, CtaEnd, ContactPanel, ICON, Pricing, SecHead, StatsBar, Stars, Svg, ratingAvg, stat, STAGE } from "./kit";
-import vinwear from "@/assets/builds/vinwear.jpg";
 import svcWeb from "@/assets/services/fit/web-platforms-v10.jpg";
 import svcVoice from "@/assets/services/fit/ai-voice-v10.jpg";
-import svcAuto from "@/assets/services/fit/automation-v10.jpg";
+import svcAuto from "@/assets/services/fit/automation-v11.jpg";
 import svcCare from "@/assets/services/fit/management-v10.jpg";
 
 /**
@@ -42,7 +41,7 @@ const WORK: Card[] = [
   card("sara", "AI voice agent that answers inbound sales calls in English and Gulf Arabic.", ["AI voice agent", "UAE"]),
   card("madleen", "Online fashion store with live search, cart and a full admin panel.", ["E-commerce", "Online store"]),
   card("fenzacci", "Custom fashion store for a UAE trading company.", ["E-commerce", "UAE"]),
-  { title: "VIN Wear", body: "Shopify store automated from paid order to print-ready draft.", tags: ["Shopify automation", "USA"], image: vinwear, href: "/work", alt: "VIN Wear store on a desktop monitor, a tablet and a phone" },
+  card("vinwear", "Car-culture clothing store, with orders automated from payment to print-ready draft.", ["Order automation", "USA"]),
   card("duomada", "Website for a UK skylight company, from collections to enquiry.", ["Business website", "UK"]),
   card("uktop", "Business website for a UK company, from design to deployment.", ["Business website", "UK"]),
 ];
