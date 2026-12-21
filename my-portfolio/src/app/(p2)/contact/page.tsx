@@ -56,18 +56,17 @@ export default function P2Contact() {
         }}
       />
       <PageHead
-        eb="Contact"
         title="Tell me what"
         grey="you’re building."
         lede={contact.body}
       />
 
-      <section className="lx-wrap lx-after-ph" id="contact">
-        <ContactPanel title="Send me the details" compact />
+      <section className="lx-start lx-wrap lx-after-ph" id="contact">
+        <ContactPanel title="Quick facts" compact />
       </section>
 
-      <section className="lx-sec lx-wrap">
-        <SecHead eb="Other ways" title="Prefer to reach me directly?" text="Email, WhatsApp or social. Every message reaches me directly." />
+      <section className="lx-sec lx-start lx-wrap">
+        <SecHead title="Reach me directly" />
         <div className="lx-ways">
           {ways.map((w) => {
             const Icon = w.icon;
@@ -86,7 +85,7 @@ export default function P2Contact() {
         </div>
       </section>
 
-      <section className="lx-sec lx-wrap">
+      <section className="lx-sec lx-start lx-wrap">
         <FaqList />
       </section>
     </div>

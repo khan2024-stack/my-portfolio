@@ -7,6 +7,14 @@ type Status = "idle" | "sending" | "sent" | "error";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
+/* Contact page: choosing one starts the message with the questions that matter for it. */
+const PICKS = [
+  { label: "Online store", start: "I need an online store.\nWhat I sell: \nHow many products: \nWhen I need it: " },
+  { label: "AI voice agent", start: "I need an AI voice agent.\nMy business: \nWhat callers ask for: \nLanguages: " },
+  { label: "Website", start: "I need a website.\nMy business: \nPages I need: \nWhen I need it: " },
+  { label: "Automation", start: "I need an automation.\nWhat I do by hand today: \nHow often: \nTools I use: " },
+];
+
 /**
  * The contact form. Sends through EmailJS exactly as the earlier portfolio
  * did: `name`, `email` and `message` as the template parameters, so the
@@ -23,14 +31,19 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 export default function ContactForm({
   email,
   whatsappHref,
+  picks = false,
 }: {
   email: string;
   whatsappHref: string;
+  picks?: boolean;
 }) {
   const [status, setStatus] = useState<Status>("idle");
   const [note, setNote] = useState("");
   const [detail, setDetail] = useState("");
   const messageRef = useRef<HTMLTextAreaElement>(null);
+  const [pick, setPick] = useState("");
+  /* What we put in the box ourselves, so a visitor's own words are never replaced. */
+  const started = useRef("");
 
   /* Arriving from a service card (/contact?service=…#message): start the
      message with that service, so nobody begins from a blank box.
@@ -40,8 +53,17 @@ export default function ContactForm({
     const box = messageRef.current;
     if (service && box && !box.value) {
       box.value = `I'd like to discuss ${/^[aeiou]/i.test(service) ? "an" : "a"} ${service} project. `;
+      started.current = box.value;
     }
   }, []);
+
+  function choose(p: (typeof PICKS)[number]) {
+    const box = messageRef.current;
+    setPick(p.label);
+    if (!box || (box.value.trim() && box.value !== started.current)) return;
+    box.value = p.start;
+    started.current = p.start;
+  }
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -100,6 +122,8 @@ export default function ContactForm({
       }
       setStatus("sent");
       form.reset();
+      setPick("");
+      started.current = "";
     } catch (err) {
       // EmailJS rejects with { status, text }. Keep the visitor-facing
       // message friendly, but surface the real reason (small, under it and
@@ -150,6 +174,16 @@ export default function ContactForm({
   // browser must not put their message in the URL (a GET would).
   return (
     <form className="p2-form" method="post" onSubmit={onSubmit} noValidate>
+      {picks ? (
+        <fieldset className="lv-picks">
+          <legend>What do you need?</legend>
+          <div>
+            {PICKS.map((p) => (
+              <button key={p.label} type="button" aria-pressed={pick === p.label} onClick={() => choose(p)}>{p.label}</button>
+            ))}
+          </div>
+        </fieldset>
+      ) : null}
       <label className="p2-form__f">
         <span>Name</span>
         <input
@@ -176,7 +210,7 @@ export default function ContactForm({
         <textarea
           ref={messageRef}
           name="message"
-          rows={3}
+          rows={picks ? 5 : 3}
           placeholder="A short description is plenty."
           required
         />

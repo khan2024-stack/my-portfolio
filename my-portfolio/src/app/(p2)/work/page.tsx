@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { pageMeta } from "@/app/portfolio-content/seo";
 import { earlierWork, projects } from "@/app/portfolio-content/site-content";
-import { CUT, STAGE, Chips, CtaEnd, FaqList, PageHead, SecHead } from "../_parts/light/kit";
+import { STAGE, Chips, CtaEnd, FaqList, PageHead, SecHead, Shot } from "../_parts/light/kit";
 
 export const metadata: Metadata = {
   ...pageMeta({
@@ -22,7 +21,6 @@ export default function P2Work() {
   return (
     <div className="lx">
       <PageHead
-        eb="Work"
         title="Real builds,"
         grey="ready to look through."
         lede={`${projects.length} projects: online stores, an AI voice agent and business websites. Open any of them to see it on every screen.`}
@@ -31,9 +29,9 @@ export default function P2Work() {
 
       <section className="lx-wrap lx-after-ph" id="work">
         <div className="lx-wg">
-          {projects.map((w) => (
+          {projects.map((w, i) => (
             <Link key={w.title} className="lx-tile lx-wk" href={w.href ?? "/work"}>
-              {w.image ? <span className="lx-wk__im" style={STAGE}><Image src={CUT[w.title] ?? w.image} alt={w.imageAlt ?? ""} sizes="(max-width: 680px) 90vw, (max-width: 1000px) 45vw, 380px" /><span className="lx-go" aria-hidden="true">&#8599;</span></span> : null}
+              {w.image ? <span className="lx-wk__im" style={STAGE}><Shot name={w.title} alt={w.imageAlt ?? ""} sizes={i === 0 ? "(max-width: 1000px) 95vw, 700px" : "(max-width: 680px) 95vw, (max-width: 1000px) 48vw, 400px"} /><span className="lx-go" aria-hidden="true">&#8599;</span></span> : null}
               <div className="lx-wk__bd">
                 <span className="lx-eb">{w.category}</span>
                 <div className="lx-wk__tt"><h3>{w.title}</h3></div>
@@ -45,8 +43,8 @@ export default function P2Work() {
         </div>
       </section>
 
-      <section className="lx-sec lx-wrap" id="earlier">
-        <SecHead eb="Earlier work" title="Also built" text="Smaller and earlier projects that don’t have their own page." />
+      <section className="lx-sec lx-start lx-wrap" id="earlier">
+        <SecHead title="Earlier work" />
         <div className="lx-two">
           {earlierWork.map((w) => (
             <div key={w.title} className="lx-tile lx-ew">
@@ -61,7 +59,7 @@ export default function P2Work() {
         </div>
       </section>
 
-      <section className="lx-sec lx-wrap">
+      <section className="lx-sec lx-start lx-wrap">
         <FaqList />
       </section>
 

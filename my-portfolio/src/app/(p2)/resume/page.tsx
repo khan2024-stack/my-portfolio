@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { pageMeta } from "@/app/portfolio-content/seo";
 import { awards, education, experience } from "@/app/portfolio-content/site-content";
-import { CtaEnd, ICON, PageHead, SecHead, SkillsGrid, Svg } from "../_parts/light/kit";
+import { CtaEnd, PageHead, SecHead, SkillsGrid } from "../_parts/light/kit";
 
 export const metadata: Metadata = {
   ...pageMeta({
@@ -23,7 +23,6 @@ export default function P2Resume() {
   return (
     <div className="lx">
       <PageHead
-        eb="Resume"
         title="Since 2017,"
         grey={`${WORDS[experience.length] ?? experience.length} roles, one straight line.`}
         lede="From a Peshawar bootcamp to production AI voice systems. Available for freelance projects."
@@ -33,8 +32,8 @@ export default function P2Resume() {
         ]}
       />
 
-      <section className="lx-wrap lx-after-ph" id="resume">
-        <SecHead eb="Experience" title="Where I’ve worked" />
+      <section className="lx-start lx-wrap lx-after-ph" id="resume">
+        <SecHead title="Experience" />
         <div className="lx-tile lx-xp">
           {experience.map((r) => (
             <div key={r.title + r.period} className="lx-xp__row">
@@ -49,30 +48,27 @@ export default function P2Resume() {
         </div>
       </section>
 
-      <section className="lx-sec lx-wrap">
-        <SecHead eb="Education" title="Study and training" />
-        <div className="lx-two">
+      <section className="lx-sec lx-start lx-wrap">
+        <SecHead title="Education & awards" />
+        <div className="lx-cells">
           {education.map((e) => (
-            <div key={e.title} className="lx-tile lx-edu">
-              <div className="lx-edu__top"><span className="lx-ic"><Svg d={ICON.grade} /></span><em>{e.period}</em></div>
-              <h3>{e.title}</h3>
-              <p className="lx-xp__org">{e.org}</p>
+            <div key={e.title}>
+              <h3>{e.title}<em>{e.period}</em></h3>
+              <p>{e.org}</p>
               <ul className="lx-check">{e.points.map((p) => <li key={p} dangerouslySetInnerHTML={{ __html: p }} />)}</ul>
             </div>
           ))}
-        </div>
-        <div className="lx-two lx-awards">
-          {awards.map((a, i) => (
-            <div key={a.title} className="lx-tile lx-rw lx-rw--tile">
-              <span className="lx-ic"><Svg d={i ? ICON.trophy : ICON.medal} /></span>
-              <div><b>{a.title}</b><span>{a.detail}</span></div>
+          {awards.map((a) => (
+            <div key={a.title}>
+              <h3>{a.title}<em>Award</em></h3>
+              <p>{a.detail}</p>
             </div>
           ))}
         </div>
       </section>
 
-      <section className="lx-sec lx-wrap">
-        <SecHead eb="Skills" title="What I work with" />
+      <section className="lx-sec lx-start lx-wrap">
+        <SecHead title="Skills" />
         <SkillsGrid />
       </section>
 

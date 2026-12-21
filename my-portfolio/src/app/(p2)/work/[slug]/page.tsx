@@ -10,6 +10,12 @@ import { projectPages } from "@/app/portfolio-content/project-pages";
 import { PERSON_ID, breadcrumbJsonLd, pageMeta } from "@/app/portfolio-content/seo";
 import { SITE_URL } from "@/app/portfolio-content/site-url";
 import { ICON, Svg } from "../../_parts/light/kit";
+import SampleCall from "../../_parts/light/SampleCall";
+import ScreenScroll from "../../_parts/light/ScreenScroll";
+import zushapScroll from "@/assets/builds/scroll/zushap.webp";
+import vinwearScroll from "@/assets/builds/scroll/vinwear.webp";
+import madleenScroll from "@/assets/builds/scroll/madleen.webp";
+import fenzacciScroll from "@/assets/builds/scroll/fenzacci.webp";
 import "./project-page.css";
 
 /* These pages carry the look of the selling images, not the site's own
@@ -25,6 +31,14 @@ const NEXT_STEPS = [
   { icon: ICON.layout, title: "You see it grow", text: "Weekly updates you can open and click." },
   { icon: ICON.rocket, title: "We launch", text: "With support while everything settles." },
 ];
+
+/* Home page of each store, scrolling inside a screen. Madleen and Fenzacci use their tablet screens. */
+const SCROLL = {
+  zushap: { image: zushapScroll, device: "monitor" },
+  vinwear: { image: vinwearScroll, device: "monitor" },
+  madleen: { image: madleenScroll, device: "tablet" },
+  fenzacci: { image: fenzacciScroll, device: "tablet" },
+} as const;
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -73,6 +87,7 @@ export default async function ProjectPage({ params }: Props) {
   const p = projectPages.find((x) => x.slug === slug);
   if (!p) notFound();
   const c = p.colors;
+  const look = slug in SCROLL ? SCROLL[slug as keyof typeof SCROLL] : null;
 
   const whatsapp = `https://wa.me/${contact.whatsapp.digits}?text=${encodeURIComponent(
     `Hi Sajjad, I saw ${p.name} on your portfolio and would like to talk about a project.`,
@@ -141,6 +156,9 @@ export default async function ProjectPage({ params }: Props) {
           </div>
         ))}
       </dl>
+
+      {slug === "sara" ? <SampleCall /> : null}
+      {look ? <ScreenScroll image={look.image} name={p.name} device={look.device} /> : null}
 
       <div className="pjc-views">
         {(["desktop", "tablet", "phone"] as const).map((k) => {

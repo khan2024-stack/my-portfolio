@@ -5,13 +5,13 @@ import { PERSON_ID, pageMeta } from "@/app/portfolio-content/seo";
 import { SITE_URL } from "@/app/portfolio-content/site-url";
 import exhibition from "@/assets/exhibition-2019.jpg";
 import { about, awards, contact, education, identity } from "@/app/portfolio-content/site-content";
-import { CtaEnd, ICON, PageHead, SecHead, SkillsGrid, StatsBar, Svg } from "../_parts/light/kit";
+import { CtaEnd, PageHead, SecHead, SkillsGrid, StatsBar } from "../_parts/light/kit";
 
 export const metadata: Metadata = {
   ...pageMeta({
     title: "About",
     description:
-      "Muhammad Sajjad — full-stack and AI engineer in production since 2017. Gold medalist, A1 in Computer Science; led e-commerce for a UAE company, built an AI voice agent for a company in Abu Dhabi, automates a US Shopify store.",
+      "Muhammad Sajjad — full-stack and AI engineer, building software since 2017. Gold medalist, A1 in Computer Science; led e-commerce for a UAE company, built an AI voice agent for a company in Abu Dhabi, automates a US Shopify store.",
     path: "/about",
   }),
 };
@@ -26,8 +26,6 @@ const FACTS = [
   { label: "Email", value: contact.inbox, href: `mailto:${contact.inbox}` },
 ];
 
-const AWARD_ICONS = [ICON.medal, ICON.trophy];
-const EDU_ICONS = [ICON.grade, ICON.grade, ICON.code, ICON.code];
 
 /**
  * About, light design (2026-12-07): heading with the exhibition photo,
@@ -49,10 +47,9 @@ export default function P2About() {
         }}
       />
       <PageHead
-        eb="About"
         title="One engineer,"
         grey="end to end."
-        lede="Full-stack engineer based in Peshawar, shipping production software since 2017. I build online stores, AI voice agents and the automation behind them for clients in the UAE, UK and USA."
+        lede="Full-stack engineer based in Peshawar, building software since 2017. I build online stores, AI voice agents and the automation behind them for clients in the UAE, UK and USA."
         actions={[
           { label: "Start a project", href: "/contact" },
           { label: "View resume", href: "/resume", ghost: true },
@@ -64,12 +61,12 @@ export default function P2About() {
           </figure>
         }
       />
-      <section className="lx-wrap lx-after-ph">
+      <section className="lx-start lx-wrap lx-after-ph">
         <StatsBar extra={{ value: "Gold", label: "Gold medalist", sub: "Master’s in Computer Science" }} />
       </section>
 
-      <section className="lx-sec lx-wrap">
-        <SecHead eb="My story" title="From a Peshawar bootcamp to AI voice agents" text="How the work grew, year by year." />
+      <section className="lx-sec lx-start lx-wrap">
+        <SecHead title="My story" />
         <div className="lx-tile lx-story">
           <div className="lx-story__txt">
             {about.paragraphs.map((p, i) => (
@@ -88,32 +85,26 @@ export default function P2About() {
         </div>
       </section>
 
-      <section className="lx-sec lx-wrap">
-        <SecHead eb="Education & recognition" title="The record behind the work" href="/resume" cta="Full resume" />
-        <div className="lx-two">
-          <div className="lx-tile lx-list">
-            <h3>Recognition</h3>
-            {awards.map((a, i) => (
-              <div key={a.title} className="lx-rw">
-                <span className="lx-ic"><Svg d={AWARD_ICONS[i % 2]} /></span>
-                <div><b>{a.title}</b><span>{a.detail}</span></div>
-              </div>
-            ))}
-          </div>
-          <div className="lx-tile lx-list">
-            <h3>Education</h3>
-            {education.map((e, i) => (
-              <div key={e.title} className="lx-rw">
-                <span className="lx-ic"><Svg d={EDU_ICONS[i % 4]} /></span>
-                <div><b>{e.title}</b><span>{e.org}</span><small className="lx-rw__when">{e.period}</small></div>
-              </div>
-            ))}
-          </div>
+      <section className="lx-sec lx-start lx-wrap">
+        <SecHead title="Education" href="/resume" cta="Full resume" />
+        <div className="lx-cells">
+          {education.map((e) => (
+            <div key={e.title}>
+              <h3>{e.title}<em>{e.period}</em></h3>
+              <p>{e.org}</p>
+            </div>
+          ))}
+          {awards.map((a) => (
+            <div key={a.title}>
+              <h3>{a.title}<em>Award</em></h3>
+              <p>{a.detail}</p>
+            </div>
+          ))}
         </div>
       </section>
 
-      <section className="lx-sec lx-wrap">
-        <SecHead eb="Skills" title="What I work with" text="The main tools I work with across web, AI and cloud." />
+      <section className="lx-sec lx-start lx-wrap">
+        <SecHead title="Skills" />
         <SkillsGrid />
       </section>
 

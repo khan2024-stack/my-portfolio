@@ -64,7 +64,7 @@ export const KEYWORDS = [
 export const SITE_TITLE = `${identity.fullName} (${BRAND}) | ${identity.role}`;
 
 export const SITE_DESCRIPTION =
-  "Muhammad Sajjad (Sajjad AI Eng) is a full stack and AI engineer in Peshawar, Pakistan, in production since 2017. E-commerce platforms, AI voice agents and automation for clients in the UAE, UK and USA. Available for freelance projects.";
+  "Muhammad Sajjad (Sajjad AI Eng) is a full stack and AI engineer in Peshawar, Pakistan, building software since 2017. E-commerce platforms, AI voice agents and automation for clients in the UAE, UK and USA. Available for freelance projects.";
 
 /** Metadata for one page: its own title, description, address and the
  *  matching social-share card (without this every page shared the home

@@ -276,7 +276,7 @@ export const projectPages: ProjectPage[] = [
         grey: "easy to browse",
         text: "Dresses, abayas, bags and shoes, with search, filters and sorting to get to the right one.",
         image: madleenDesktop,
-        alt: "Madleen collections on a desktop monitor",
+        alt: "Madleen home page on a desktop monitor",
       },
       tablet: {
         title: "Offers first,",

@@ -24,7 +24,7 @@ export const identity = {
   /* "Ship" is table stakes — every developer says it. "Stay live" is the
      claim only a record can back: VIN Wear and Sara are running in
      production today, and the section below is titled the same way. */
-  tagline: "Web platforms and AI agents that stay live.",
+  tagline: "Websites and AI agents built end to end.",
   /* Anchored to the year, not a count. "Nine years" was accurate when it
      was written and quietly becomes false every January; "since 2017"
      never does — and a date a reader can check beats a round number.
@@ -34,7 +34,7 @@ export const identity = {
     /* Context only — the proof figures (90%, 80%, 15+ apps) live in the
        hero's solid strip, see `heroProof` in Sections.tsx. Still anchored
        to "since 2017", never a running count of years. */
-    "Full-stack engineer building e-commerce platforms, AI voice agents and automation for clients in the UAE, UK and USA. Python and TypeScript, from database schema to the screen your customer uses — in production since 2017.",
+    "Full-stack engineer building e-commerce platforms, AI voice agents and automation for clients in the UAE, UK and USA. Python and TypeScript, from database schema to the screen your customer uses — building since 2017.",
   portrait: profile as StaticImageData,
 };
 
@@ -87,12 +87,14 @@ export const sections = {
    the Shopify automation (VIN Wear) read as what they are, not just names. */
 export const clients: {
   name: string;
-  region: "USA" | "UAE" | "UK";
-  place: string;
+  /* Left out when the country is not confirmed (Madleen). */
+  region?: "USA" | "UAE" | "UK";
+  place?: string;
 }[] = [
   { name: "VIN Wear", region: "USA", place: "United States" },
   { name: "Car care company, Abu Dhabi", region: "UAE", place: "Abu Dhabi" },
   { name: "Fenzacci Trading", region: "UAE", place: "United Arab Emirates" },
+  { name: "Madleen" },
   { name: "Duomada", region: "UK", place: "United Kingdom" },
   { name: "UKTOP", region: "UK", place: "London" },
 ];
@@ -686,7 +688,7 @@ export const about = {
     /* The hero already says "database schema to the screen"; this one
        carries the history instead — three roles, each in the experience
        list: Fenzacci (UAE), Sara (Abu Dhabi), VIN Wear (Shopify). */
-    "Full-stack engineer based in Peshawar, <em>in production since 2017</em>. I led e-commerce development for a UAE trading company, built an AI voice agent for inbound sales calls, and automate a US Shopify store from paid order to print-ready draft. Available for freelance projects.",
+    "Full-stack engineer based in Peshawar, <em>building software since 2017</em>. I led e-commerce development for a UAE trading company, built an AI voice agent for inbound sales calls, and automate a US Shopify store from paid order to print-ready draft. Available for freelance projects.",
     "I started in 2017 through the CodeCamp bootcamp and academic work at Qurtuba University, where I took <em>first position</em> at the project exhibition. From 2019 to 2022 I freelanced remotely — <em>fifteen-plus web builds</em>, Stripe and PayPal integrations, and automation that cut client operating costs by about a third.",
     "From 2023 to 2025 I led e-commerce development at <em>Fenzacci Trading L.L.C in the UAE</em> — a scalable backend with payment and inventory integrations, <em>90% faster page loads</em>, and deployments 80% quicker on CI/CD.",
     /* The story used to stop at 2025 and gesture vaguely at "more

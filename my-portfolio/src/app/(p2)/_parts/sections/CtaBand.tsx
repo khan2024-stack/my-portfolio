@@ -4,7 +4,7 @@ import Link from "next/link";
    Black band, 64px white heading (same size as the hero H1 — measured),
    lime button on the right. */
 export function CtaBand({
-  title = "Let’s build something that stays live",
+  title = "Let’s build something made for your business",
   cta = { label: "Start a project", href: "/contact" },
 }: {
   title?: string;

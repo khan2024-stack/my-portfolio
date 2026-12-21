@@ -1,4 +1,19 @@
+import zushapSmall from "@/assets/builds/shots/zushap-small.webp";
+import zushapDesk from "@/assets/builds/shots/zushap-desk.webp";
+import saraSmall from "@/assets/builds/shots/sara-small.webp";
+import saraDesk from "@/assets/builds/shots/sara-desk.webp";
+import madleenSmall from "@/assets/builds/shots/madleen-small.webp";
+import madleenDesk from "@/assets/builds/shots/madleen-desk.webp";
+import fenzacciSmall from "@/assets/builds/shots/fenzacci-small.webp";
+import fenzacciDesk from "@/assets/builds/shots/fenzacci-desk.webp";
+import vinwearSmall from "@/assets/builds/shots/vinwear-small.webp";
+import vinwearDesk from "@/assets/builds/shots/vinwear-desk.webp";
+import duomadaSmall from "@/assets/builds/shots/duomada-small.webp";
+import duomadaDesk from "@/assets/builds/shots/duomada-desk.webp";
+import uktopSmall from "@/assets/builds/shots/uktop-small.webp";
+import uktopDesk from "@/assets/builds/shots/uktop-desk.webp";
 import type { ReactNode } from "react";
+import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
 import {
   contact,
@@ -12,14 +27,6 @@ import {
 import { FAQS } from "@/app/portfolio-content/faqs";
 import ContactForm from "../ContactForm";
 import { waHref } from "../GetInTouch";
-import cutZuShap from "@/assets/builds/cut/zushap.webp";
-import cutSara from "@/assets/builds/cut/sara.webp";
-import cutMadleen from "@/assets/builds/cut/madleen.webp";
-import cutDuomada from "@/assets/builds/cut/duomada.webp";
-import cutFenzacci from "@/assets/builds/cut/fenzacci.webp";
-import cutVinWear from "@/assets/builds/cut/vinwear.webp";
-import cutUkTop from "@/assets/builds/cut/uktop.webp";
-import type { StaticImageData } from "next/image";
 
 /**
  * Shared pieces of the light design (2026-12-07), used by the home page
@@ -77,11 +84,11 @@ const Btn = ({ a }: { a: Action }) => {
 
 /** Top of every inner page: label, two-tone heading, line, buttons,
  *  and an optional picture or panel on the right. */
-export function PageHead({ eb, title, grey, lede, actions = [], aside }: { eb: string; title: string; grey?: string; lede: string; actions?: Action[]; aside?: ReactNode }) {
+export function PageHead({ eb, title, grey, lede, actions = [], aside }: { eb?: string; title: string; grey?: string; lede: string; actions?: Action[]; aside?: ReactNode }) {
   return (
     <section className={`lx-ph lx-wrap${aside ? " has-aside" : ""}`}>
       <div className="lx-ph__txt">
-        <span className="lx-eb">{eb}</span>
+        {eb ? <span className="lx-eb">{eb}</span> : null}
         <h1>{title}{grey ? <> <span>{grey}</span></> : null}</h1>
         <p className="lx-ph__lede">{lede}</p>
         {actions.length ? <div className="lx-acts">{actions.map((a) => <Btn key={a.label} a={a} />)}</div> : null}
@@ -93,9 +100,9 @@ export function PageHead({ eb, title, grey, lede, actions = [], aside }: { eb: s
 
 /** One heading style for every section: label, heading and line on the
  *  left, an optional button on the right. */
-export const SecHead = ({ eb, title, text, href, cta }: { eb: string; title: string; text?: string; href?: string; cta?: string }) => (
+export const SecHead = ({ eb, title, text, href, cta }: { eb?: string; title: string; text?: string; href?: string; cta?: string }) => (
   <div className="lx-sh3">
-    <div><span className="lx-eb">{eb}</span><h2>{title}</h2>{text ? <p>{text}</p> : null}</div>
+    <div>{eb ? <span className="lx-eb">{eb}</span> : null}<h2>{title}</h2>{text ? <p>{text}</p> : null}</div>
     {href && cta ? <Link className="lx-btn lx-btn--w" href={href}>{cta}</Link> : null}
   </div>
 );
@@ -108,7 +115,7 @@ export function StatsBar({ extra }: { extra?: { value: string; label: string; su
         const s = stat(l);
         return (
           <div key={l}>
-            <span className="lx-n">{s.value}{s.unit}</span>
+            <span className="lx-n">{s.value}<i className="lx-u">{s.unit}</i></span>
             <p><b>{s.label}</b><span dangerouslySetInnerHTML={{ __html: s.source.replace(/<\/?b>/g, "") }} /></p>
           </div>
         );
@@ -161,7 +168,7 @@ export function ContactPanel({ title = "Tell me what you’re building", compact
       <div className="lx-ct__info">
         <span className="lx-eb">Get in touch</span>
         <h2>{title}</h2>
-        <p className="lx-ct__lead">A short brief is enough. You get back an approach, an honest estimate and a start date.</p>
+        {compact ? null : <p className="lx-ct__lead">A short brief is enough. You get back an approach, an honest estimate and a start date.</p>}
         <dl className="lx-rows">
           {compact ? null : (
             <>
@@ -176,7 +183,7 @@ export function ContactPanel({ title = "Tell me what you’re building", compact
       </div>
       <div className="lx-ct__form">
         <h3>Send me a message</h3>
-        <ContactForm email={contact.inbox} whatsappHref={waHref} />
+        <ContactForm email={contact.inbox} whatsappHref={waHref} picks={compact} />
       </div>
     </div>
   );
@@ -184,14 +191,12 @@ export function ContactPanel({ title = "Tell me what you’re building", compact
 
 /** What I work with: one tile per skill group. */
 export function SkillsGrid() {
-  const icons = [ICON.server, ICON.layout, ICON.mic, ICON.term];
   return (
-    <div className="lx-why">
-      {skills.map((g, i) => (
-        <div key={g.group} className="lx-tile">
-          <span className="lx-ic"><Svg d={icons[i % icons.length]} size={18} /></span>
+    <div className="lx-whyp lx-whyp--sk">
+      {skills.map((g) => (
+        <div key={g.group}>
           <h3>{g.group}</h3>
-          <Chips items={g.items} />
+          <p>{g.items.join(", ").replaceAll(" · ", ", ")}</p>
         </div>
       ))}
     </div>
@@ -202,12 +207,9 @@ export function SkillsGrid() {
  *  the first one starts open. */
 export function FaqList() {
   return (
-    <div className="lx-faq">
-      <div className="lx-faq__l">
-        <SecHead eb="FAQs" title="Frequently asked questions" text={`Still have a question? Ask me directly. I reply personally from ${identity.location}.`} />
-        <Link className="lx-btn" href="/contact#contact">Get in touch</Link>
-      </div>
-      <div className="lx-tile lx-faq__list">
+    <>
+      <SecHead title="Questions" href="/contact#contact" cta="Ask me directly" />
+      <div className="lx-tile lx-faq lx-faq__list">
         {FAQS.map((f, i) => (
           <details key={f.q} open={i === 0}>
             <summary>{f.q}<span aria-hidden="true" /></summary>
@@ -215,12 +217,12 @@ export function FaqList() {
           </details>
         ))}
       </div>
-    </div>
+    </>
   );
 }
 
 /** Closing line at the bottom of a page. */
-export function CtaEnd({ title = "Let’s build something", grey = "that stays live." }: { title?: string; grey?: string }) {
+export function CtaEnd({ title = "Let’s build something", grey = "made for your business." }: { title?: string; grey?: string }) {
   return (
     <section className="lx-cta lx-wrap">
       <h2>{title}<br /><span>{grey}</span></h2>
@@ -235,9 +237,26 @@ export function CtaEnd({ title = "Let’s build something", grey = "that stays l
 
 
 /* Project pictures as cut-out devices, shown on one light gray stage. */
-export const CUT: Record<string, StaticImageData> = {
-  ZuShap: cutZuShap, Sara: cutSara, Madleen: cutMadleen, Duomada: cutDuomada,
-  Fenzacci: cutFenzacci, "VIN Wear": cutVinWear, "UK Top": cutUkTop,
+const SHOTS: Record<string, { small: StaticImageData; desk: StaticImageData }> = {
+  "ZuShap": { small: zushapSmall, desk: zushapDesk },
+  "Sara": { small: saraSmall, desk: saraDesk },
+  "Madleen": { small: madleenSmall, desk: madleenDesk },
+  "Fenzacci": { small: fenzacciSmall, desk: fenzacciDesk },
+  "VIN Wear": { small: vinwearSmall, desk: vinwearDesk },
+  "Duomada": { small: duomadaSmall, desk: duomadaDesk },
+  "UK Top": { small: uktopSmall, desk: uktopDesk },
 };
+
+/** Project picture: tablet and phone first, the desktop screen when the card is hovered or focused. */
+export function Shot({ name, alt, sizes }: { name: string; alt: string; sizes: string }) {
+  const s = SHOTS[name];
+  if (!s) return null;
+  return (
+    <span className="lx-shot">
+      <Image className="lx-shot__small" src={s.small} alt={alt} sizes={sizes} />
+      <Image className="lx-shot__desk" src={s.desk} alt="" sizes={sizes} />
+    </span>
+  );
+}
 /* One light gray stage for every project, so the cards match the services images. */
 export const STAGE = { background: "linear-gradient(135deg, #f0f0f3 0%, #e4e4e8 100%)" };
