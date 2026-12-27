@@ -1152,3 +1152,24 @@ html body .p2 .p2-mmenu__links a { color: var(--lx-ink2) !important; text-decora
 html body .p2 .p2-mmenu .p2-mmenu__cta { border-radius: 9px !important; }
 html body .p2 .p2-tabs { border-radius: 14px !important; }
 html body .p2 nav.p2-tabs a, html body .p2 nav.p2-tabs a.is-on[aria-current] { border-radius: 9px !important; }
+
+/* ── Project pictures on the brand colour + project timeline (2026-12-27) ── */
+html body .p2 .lx .lx-wk__im .lx-stage, html body .p2 .lx .lx-wk:hover .lx-wk__im .lx-stage { width: 100% !important; height: 100% !important; object-fit: cover !important; filter: none; transform: none; }
+html body .p2 .lx .lx-wk:hover .lx-wk__im .lx-stage { transform: scale(1.03); }
+html body .p2 .lx .lx-feat__im { padding: 0; overflow: hidden; min-height: 0; aspect-ratio: 5 / 3 !important; }
+@media (min-width: 1001px) { html body .p2 .lx .lx-feat { grid-template-columns: 1.5fr 1fr; align-items: stretch; } html body .p2 .lx .lx-feat__im { aspect-ratio: auto !important; height: 100%; } }
+html body .p2 .lx .lx-wk__im { aspect-ratio: 5 / 3 !important; }
+html body .p2 .lx .lx-feat__im .lx-stage { width: 100% !important; height: 100% !important; max-width: none; object-fit: cover; filter: none; transform: none; }
+.lx-tl__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 28px 40px; }
+html .p2 .lx .lx-tl__list h3 { font-size: 18px !important; margin: 0; }
+.lx-tl__list h3 a { color: inherit; text-decoration: none; }
+.lx-tl__list h3 a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.lx-tl__kind { display: block; margin-top: 4px; font-size: 13.5px; color: var(--lx-grey); }
+.lx-tl__list p { margin: 6px 0 0 !important; font-size: 15px; line-height: 1.55; color: var(--lx-ink2); }
+html body .p2 .lx .lx-yours { justify-content: center; align-items: flex-start; padding: 36px 32px; background: #2347e8; color: #fff; }
+html body .p2 .lx .lx-yours h3 { font-size: 28px !important; color: #fff; }
+html body .p2 .lx .lx-yours p { flex: none; color: rgba(255,255,255,.88); margin: 10px 0 22px !important; }
+html body .p2 .lx .lx-yours .lx-btn, html body .p2 .lx .lx-yours:hover .lx-btn { background: #fff !important; color: #1d1d1f !important; }
+html body .p2 .lx #samples .lx-wk__im { margin: 0; border-radius: 0; }
+@media (max-width: 760px) { .lx-tl__list { grid-template-columns: 1fr; gap: 22px; } }
+@media (max-width: 1000px) { html body .p2 .lx section#work .lx-wk .lx-wk__im, html body .p2 .lx section#work .lx-feat .lx-feat__im { aspect-ratio: 5 / 3 !important; height: auto !important; min-height: 0 !important; } }

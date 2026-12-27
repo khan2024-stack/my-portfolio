@@ -24,7 +24,7 @@ export const identity = {
   /* "Ship" is table stakes — every developer says it. "Stay live" is the
      claim only a record can back: VIN Wear and Sara are running in
      production today, and the section below is titled the same way. */
-  tagline: "Websites and AI agents built end to end.",
+  tagline: "Years of engineering, built into your business.",
   /* Anchored to the year, not a count. "Nine years" was accurate when it
      was written and quietly becomes false every January; "since 2017"
      never does — and a date a reader can check beats a round number.
@@ -48,7 +48,7 @@ export const sections = {
   },
   work: {
     eyebrow: "Work",
-    title: "Real builds, ready to look through",
+    title: "Years of work in every build",
     lede: null,
   },
   process: {
@@ -484,13 +484,13 @@ type Project = {
 /* One card per project page. Card text and image come from the page data,
    so a card and its page cannot disagree. */
 const cardMeta: Record<string, { category: string; tech: string }> = {
-  zushap: { category: "Online store · Our own build", tech: "Storefront · Admin panel" },
-  sara: { category: "AI voice agent · English and Gulf Arabic", tech: "Voice AI · Admin console" },
-  madleen: { category: "Online fashion store", tech: "Storefront · Admin panel" },
-  fenzacci: { category: "Custom fashion store · UAE", tech: "Custom storefront · Admin panel" },
-  vinwear: { category: "Clothing store · USA", tech: "Storefront · Order automation" },
-  duomada: { category: "Skylight company website · UK", tech: "Business website · Product catalogue" },
-  uktop: { category: "Business website · UK", tech: "Business website" },
+  zushap: { category: "Online store · Our own build · 2026", tech: "Storefront · Admin panel" },
+  sara: { category: "AI voice agent · UAE · 2025 to 2026", tech: "Voice AI · Admin console" },
+  madleen: { category: "Online fashion store · 2022 to 2023", tech: "Storefront · Admin panel" },
+  fenzacci: { category: "Custom fashion store · UAE · 2023 to 2025", tech: "Custom storefront · Admin panel" },
+  vinwear: { category: "Clothing store · USA · 2026, ongoing", tech: "Storefront · Order automation" },
+  duomada: { category: "Skylight company website · UK · 2025 to 2026", tech: "Business website · Product catalogue" },
+  uktop: { category: "Business website · UK · 2025 to 2026", tech: "Business website" },
 };
 
 export const projects: Project[] = projectPages.map((p) => ({
@@ -504,6 +504,61 @@ export const projects: Project[] = projectPages.map((p) => ({
   linkLabel: "View project",
   status: "shipped",
 }));
+
+/* ── Project timeline ─────────────────────────────────────────────
+   Every project, newest first, for the Work and Resume pages and the
+   PDF. Dates come from the projects' own files and history (checked
+   2026-12-27). Own builds say so: they are never shown as client work. */
+export const timeline: { period: string; items: { name: string; kind: string; text: string; href?: string }[] }[] = [
+  {
+    period: "2026",
+    items: [
+      { name: "VIN Wear", kind: "Client · USA · Aug 2026 to now", text: "Order automation for a clothing store, from paid order to print-ready draft.", href: "/work/vinwear" },
+      { name: "ZuShap", kind: "Own product", text: "A complete store platform: storefront, checkout and full admin panel.", href: "/work/zushap" },
+      { name: "Home services platform", kind: "Own build", text: "Public website, customer portal, staff admin and API for a home services business." },
+      { name: "Desktop workspace app", kind: "Own build · Windows", text: "One private place to find projects, files and media, with fast search." },
+    ],
+  },
+  {
+    period: "2025 to 2026",
+    items: [
+      { name: "Sara, AI voice agent", kind: "Client · Abu Dhabi, UAE", text: "Answers sales calls in English and Gulf Arabic, quotes prices and takes bookings.", href: "/work/sara" },
+      { name: "UK Top", kind: "Client · London, UK · Jul 2025 to Dec 2026", text: "Website for a facade and glazing company, with a page for every project.", href: "/work/uktop" },
+      { name: "Duomada", kind: "Client · UK · Jul 2025 to Apr 2026", text: "Skylight company website, from collections and products to the enquiry.", href: "/work/duomada" },
+      { name: "WhatsApp messaging app", kind: "Own product · Windows", text: "Message templates, contacts and email in one app, with an admin panel and licensing." },
+    ],
+  },
+  {
+    period: "2024 to 2025",
+    items: [
+      { name: "Workshop booking app", kind: "Own build · Mobile · In development", text: "Appointments, clients, services and notifications for a car workshop." },
+    ],
+  },
+  {
+    period: "2023 to 2025",
+    items: [
+      { name: "Fenzacci", kind: "Client · UAE", text: "Custom fashion store with payments, inventory and its own back office.", href: "/work/fenzacci" },
+    ],
+  },
+  {
+    period: "2022 to 2023",
+    items: [
+      { name: "Madleen", kind: "Client · Online fashion store", text: "Marketplace-style store, from live search to cash on delivery.", href: "/work/madleen" },
+    ],
+  },
+  {
+    period: "2019 to 2022",
+    items: [
+      { name: "15+ client web applications", kind: "Remote freelance", text: "Stores, design-to-code builds, payment integrations and automation." },
+    ],
+  },
+  {
+    period: "2017 to 2019",
+    items: [
+      { name: "CodeCamp and university projects", kind: "Training · Peshawar", text: "Full-stack bootcamp, open source, and 1st position at the 2019 project exhibition." },
+    ],
+  },
+];
 
 /* Earlier work: text only. */
 export const earlierWork: { title: string; category: string; body: string; href?: string }[] = [
@@ -553,7 +608,7 @@ export const experience = [
        and the store, not an employment arrangement — confirm the org line
        (client, freelance or own venture) before this goes in a CV. */
     period: "Aug 2026 — Present",
-    duration: "Current",
+    duration: "Current, 5 months",
     title: "Shopify & Automation Engineer",
     org: "VIN Wear · United States · Remote freelance",
     points: [
@@ -564,7 +619,7 @@ export const experience = [
     ],
   },
   {
-    /* Confirm the start date — dated from the end of the Fenzacci role. */
+    /* 2025 confirmed by Sajjad on 2026-12-27. */
     period: "2025 — Sep 2026",
     duration: "Past role",
     title: "AI Voice Systems Engineer",
@@ -575,6 +630,30 @@ export const experience = [
       "Backed by <em>2,428 automated engine tests</em> passing as of August 2026",
       "Built on real-time call streaming, live speech recognition and session memory, so callers can interrupt and ask follow-up questions",
       "Completed the <em>final version in September 2026</em>, after a last round of fixes from test calls: bookings, price questions and Arabic answers",
+    ],
+  },
+  {
+    /* Dates from the project's own history: first work July 2025, latest update December 2026. */
+    period: "Jul 2025 — Dec 2026",
+    duration: "1 year 6 months",
+    title: "Full Stack Developer, UK Top",
+    org: "UK Top · Facade and glazing company · London, UK · Remote freelance",
+    points: [
+      "Designed and built the <em>company website</em>, from the first version to its later updates",
+      "A page for every finished project, with photos, client, architect and key features",
+      "Six product ranges and an enquiry form, live at <em>uktop.eu</em>",
+    ],
+  },
+  {
+    /* Dates from the project's own history: first work July 2025, last work April 2026. */
+    period: "Jul 2025 — Apr 2026",
+    duration: "10 months",
+    title: "Full Stack Developer, Duomada",
+    org: "Duomada · Skylight company · United Kingdom · Remote freelance",
+    points: [
+      "Built the <em>website and its backend</em> for a UK skylight and rooflight company",
+      "Skylight collections, category pages and a page for each product with a quote request",
+      "Pages for systems and custom design, with layouts for desktop, tablet and phone, live at <em>duomada.co.uk</em>",
     ],
   },
   {
@@ -696,7 +775,7 @@ export const about = {
        led with Sara and two named UK builds. A visitor reading both
        found three projects the biography never mentioned. */
     "From 2025 to 2026 I moved into AI and voice, and built <em>Sara</em>: a bilingual English and Gulf Arabic phone agent that quotes from a price list, remembers the call and takes bookings. In the UK, a skylight manufacturer sells through <em>a custom platform and storefront I built</em>, and a London façade engineering firm runs its website on my build.",
-    "The core of my work: e-commerce, custom APIs, AI voice agents and design-to-code delivery — with a mobile workshop-booking app in development. Remote clients in the UAE, the UK and beyond.",
+    "Today anyone can generate a page in an afternoon. The hard part is the <em>business behind it</em>: orders, stock, payments, staff and reports that keep working every day. That is what years of building from scratch have taught me, and it is what I bring to your project.",
   ],
   facts: [
     { label: "Name",        value: "Muhammad Sajjad" },

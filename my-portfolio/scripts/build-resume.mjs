@@ -29,13 +29,18 @@ code = code
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "resume-"));
 const tmpData = path.join(tmp, "site-content.mts");
 fs.writeFileSync(tmpData, code);
-const { identity, about, experience, education, awards, skills, contact, socials } = await import(pathToFileURL(tmpData).href);
+const { identity, about, experience, education, awards, skills, contact, socials, timeline } = await import(pathToFileURL(tmpData).href);
 
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
 /* The site marks emphasis with <em>; keep it as bold in print. */
 const rich = (s) => s.replace(/<em>/g, "<b>").replace(/<\/em>/g, "</b>");
 const site = "www.sajjad-ai-eng.site";
 const linkedin = socials.find((s) => s.label === "LinkedIn")?.href.replace(/^https?:\/\//, "").replace(/\/$/, "");
+
+/* Client projects are already in Experience; the PDF lists the rest. */
+const ownWork = timeline
+  .map((t) => ({ ...t, items: t.items.filter((w) => w.kind.startsWith("Own")) }))
+  .filter((t) => t.items.length);
 
 const job = (j) => `
   <section class="job">
@@ -47,14 +52,14 @@ const job = (j) => `
 const html = `<!doctype html><html lang="en"><head><meta charset="utf-8">
 <title>${esc(identity.fullName)} — Resume</title>
 <style>
-  @page { size: A4; margin: 13mm 15mm; }
+  @page { size: A4; margin: 11mm 15mm; }
   * { box-sizing: border-box; }
   body { margin: 0; font: 9.6pt/1.42 "Segoe UI", Arial, sans-serif; color: #1c1f24; }
   header { border-bottom: 2.5px solid #14161a; padding-bottom: 8px; margin-bottom: 10px; }
   h1 { margin: 0; font-size: 24pt; line-height: 1.05; letter-spacing: -.01em; }
   .role { margin: 3px 0 7px; font-size: 11.5pt; font-weight: 600; color: #3b4048; }
   .contact { display: flex; flex-wrap: wrap; gap: 2px 14px; font-size: 9pt; color: #14161a; }
-  h2 { margin: 12px 0 5px; padding-bottom: 2px; border-bottom: 1px solid #14161a; font-size: 9.5pt; letter-spacing: .14em; text-transform: uppercase; }
+  h2 { break-after: avoid; margin: 11px 0 5px; padding-bottom: 2px; border-bottom: 1px solid #14161a; font-size: 9.5pt; letter-spacing: .14em; text-transform: uppercase; }
   p { margin: 0 0 4px; }
   .skills { display: grid; grid-template-columns: 70px 1fr; gap: 3px 10px; }
   .skills b { font-size: 9pt; }
@@ -66,6 +71,9 @@ const html = `<!doctype html><html lang="en"><head><meta charset="utf-8">
   ul { margin: 2px 0 0; padding-left: 15px; }
   li { margin-bottom: 1.5px; }
   b { font-weight: 700; }
+  .tl { display: grid; grid-template-columns: 86px 1fr; gap: 10px; margin-bottom: 4px; break-inside: avoid; }
+  .tl > b { font-size: 9pt; }
+  .tl ul { margin: 0; }
 </style></head><body>
 <header>
   <h1>${esc(identity.fullName)}</h1>
@@ -83,6 +91,8 @@ const html = `<!doctype html><html lang="en"><head><meta charset="utf-8">
 <div class="skills">${skills.map((s) => `<b>${esc(s.group)}</b><span>${esc(s.items.join(" · "))}</span>`).join("")}</div>
 <h2>Experience</h2>
 ${experience.map(job).join("")}
+<h2>Own products and other builds</h2>
+${ownWork.map((t) => `<div class="tl"><b>${esc(t.period)}</b><ul>${t.items.map((w) => `<li><b>${esc(w.name)}</b> (${esc(w.kind)}): ${esc(w.text)}</li>`).join("")}</ul></div>`).join("")}
 <h2>Education</h2>
 ${education.map(job).join("")}
 <h2>Awards</h2>

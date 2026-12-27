@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { breadcrumbJsonLd, pageMeta } from "@/app/portfolio-content/seo";
 import JsonLd from "../_parts/JsonLd";
 import { awards, education, experience } from "@/app/portfolio-content/site-content";
-import { CtaEnd, PageHead, SecHead, SkillsGrid } from "../_parts/light/kit";
+import { CtaEnd, PageHead, SecHead, SkillsGrid, Timeline } from "../_parts/light/kit";
 
 export const metadata: Metadata = {
   ...pageMeta({
@@ -13,11 +13,9 @@ export const metadata: Metadata = {
   }),
 };
 
-const WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight"];
-
 /**
  * Resume, light design (2026-12-07): heading with the PDF download,
- * every role as a row (dates left, detail right), education, awards,
+ * every role as a row (dates left, detail right), projects by year, education, awards,
  * skills, closing line.
  */
 export default function P2Resume() {
@@ -26,8 +24,8 @@ export default function P2Resume() {
       <JsonLd data={breadcrumbJsonLd([{ name: "Resume", path: "/resume" }])} />
       <PageHead
         title="Since 2017,"
-        grey={`${WORDS[experience.length] ?? experience.length} roles, one straight line.`}
-        lede="From a Peshawar bootcamp to production AI voice systems. Available for freelance projects."
+        grey="building without a break."
+        lede="From a Peshawar bootcamp to online stores, business platforms and AI voice systems for clients in the UAE, UK and USA. Available for freelance projects."
         actions={[
           { label: "Download resume (PDF)", href: "/Muhammad-Sajjad-Resume.pdf", download: true },
           { label: "Contact me", href: "/contact", ghost: true },
@@ -48,6 +46,11 @@ export default function P2Resume() {
             </div>
           ))}
         </div>
+      </section>
+
+      <section className="lx-sec lx-start lx-wrap">
+        <SecHead title="Projects by year" href="/work" cta="See the work" />
+        <Timeline />
       </section>
 
       <section className="lx-sec lx-start lx-wrap">

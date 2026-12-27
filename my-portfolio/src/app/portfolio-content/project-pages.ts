@@ -7,43 +7,43 @@
 
 import type { StaticImageData } from "next/image";
 
-import zushap from "@/assets/builds/zushap.jpg";
+import zushap from "@/assets/builds/stage/zushap.webp";
 import zushapTop from "@/assets/builds/case/zushap-top.webp";
 import zushapTopM from "@/assets/builds/case/zushap-topm.webp";
 import zushapDesktop from "@/assets/builds/case/zushap-desktop.jpg";
 import zushapTablet from "@/assets/builds/case/zushap-tablet.jpg";
 import zushapPhone from "@/assets/builds/case/zushap-phone.jpg";
-import sara from "@/assets/builds/sara.jpg";
+import sara from "@/assets/builds/stage/sara.webp";
 import saraTop from "@/assets/builds/case/sara-top.webp";
 import saraTopM from "@/assets/builds/case/sara-topm.webp";
 import saraDesktop from "@/assets/builds/case/sara-desktop.jpg";
 import saraTablet from "@/assets/builds/case/sara-tablet.jpg";
 import saraPhone from "@/assets/builds/case/sara-phone.jpg";
-import madleen from "@/assets/builds/madleen.jpg";
+import madleen from "@/assets/builds/stage/madleen.webp";
 import madleenTop from "@/assets/builds/case/madleen-top.webp";
 import madleenTopM from "@/assets/builds/case/madleen-topm.webp";
 import madleenDesktop from "@/assets/builds/case/madleen-desktop.jpg";
 import madleenTablet from "@/assets/builds/case/madleen-tablet.jpg";
 import madleenPhone from "@/assets/builds/case/madleen-phone.jpg";
-import fenzacci from "@/assets/builds/fenzacci.jpg";
+import fenzacci from "@/assets/builds/stage/fenzacci.webp";
 import fenzacciTop from "@/assets/builds/case/fenzacci-top.webp";
 import fenzacciTopM from "@/assets/builds/case/fenzacci-topm.webp";
 import fenzacciDesktop from "@/assets/builds/case/fenzacci-desktop.jpg";
 import fenzacciTablet from "@/assets/builds/case/fenzacci-tablet.jpg";
 import fenzacciPhone from "@/assets/builds/case/fenzacci-phone.jpg";
-import vinwear from "@/assets/builds/vinwear.jpg";
+import vinwear from "@/assets/builds/stage/vinwear.webp";
 import vinwearTop from "@/assets/builds/case/vinwear-top.webp";
 import vinwearTopM from "@/assets/builds/case/vinwear-topm.webp";
 import vinwearDesktop from "@/assets/builds/case/vinwear-desktop.jpg";
 import vinwearTablet from "@/assets/builds/case/vinwear-tablet.jpg";
 import vinwearPhone from "@/assets/builds/case/vinwear-phone.jpg";
-import duomada from "@/assets/builds/duomada.jpg";
+import duomada from "@/assets/builds/stage/duomada.webp";
 import duomadaTop from "@/assets/builds/case/duomada-top.webp";
 import duomadaTopM from "@/assets/builds/case/duomada-topm.webp";
 import duomadaDesktop from "@/assets/builds/case/duomada-desktop.jpg";
 import duomadaTablet from "@/assets/builds/case/duomada-tablet.jpg";
 import duomadaPhone from "@/assets/builds/case/duomada-phone.jpg";
-import uktop from "@/assets/builds/uktop.jpg";
+import uktop from "@/assets/builds/stage/uktop.webp";
 import uktopTop from "@/assets/builds/case/uktop-top.webp";
 import uktopTopM from "@/assets/builds/case/uktop-topm.webp";
 import uktopDesktop from "@/assets/builds/case/uktop-desktop.jpg";
@@ -201,7 +201,7 @@ export const projectPages: ProjectPage[] = [
       { label: "Type", value: "AI voice agent" },
       { label: "Languages", value: "English and Gulf Arabic" },
       { label: "Testing", value: "2,428 automated engine tests passing" },
-      { label: "Support", value: "3 months free" },
+      { label: "Years", value: "2025 to 2026" },
     ],
     images: { hero: sara, top: saraTop, topM: saraTopM },
     views: {
@@ -267,7 +267,7 @@ export const projectPages: ProjectPage[] = [
       { label: "Type", value: "Online fashion store" },
       { label: "Built for", value: "A fashion client" },
       { label: "Payment", value: "Cash on delivery" },
-      { label: "Support", value: "3 months free" },
+      { label: "Years", value: "2022 to 2023" },
     ],
     images: { hero: madleen, top: madleenTop, topM: madleenTopM },
     views: {
@@ -393,7 +393,7 @@ export const projectPages: ProjectPage[] = [
        The automation is live; the new storefront is not, so the page says so. */
     heroAlt: "VIN Wear on a desktop monitor, a tablet and a phone",
     facts: [
-      { label: "Type", value: "Car-culture clothing store" },
+      { label: "Years", value: "Aug 2026 to now" },
       { label: "Market", value: "USA" },
       { label: "Order automation", value: "Live since September 2026" },
       { label: "New store", value: "In progress" },
@@ -457,8 +457,8 @@ export const projectPages: ProjectPage[] = [
     /* Home page and one product or page only, so the design cannot be copied (owner, 2026-12-12). */
     heroAlt: "Duomada on a desktop monitor, a tablet and a phone",
     facts: [
-      { label: "Type", value: "Business website" },
       { label: "Client", value: "Skylight company" },
+      { label: "Years", value: "Jul 2025 to Apr 2026" },
       { label: "Market", value: "UK" },
       { label: "Live at", value: "duomada.co.uk" },
     ],
@@ -521,8 +521,8 @@ export const projectPages: ProjectPage[] = [
     /* Home page and one product or page only, so the design cannot be copied (owner, 2026-12-12). */
     heroAlt: "UK Top on a desktop monitor, a tablet and a phone",
     facts: [
-      { label: "Type", value: "Business website" },
       { label: "Client", value: "Facade and glazing company" },
+      { label: "Years", value: "Jul 2025 to Dec 2026" },
       { label: "Market", value: "London, UK" },
       { label: "Live at", value: "uktop.eu" },
     ],

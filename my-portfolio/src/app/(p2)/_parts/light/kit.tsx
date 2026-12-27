@@ -1,19 +1,5 @@
-import zushapSmall from "@/assets/builds/shots/zushap-small.webp";
-import zushapDesk from "@/assets/builds/shots/zushap-desk.webp";
-import saraSmall from "@/assets/builds/shots/sara-small.webp";
-import saraDesk from "@/assets/builds/shots/sara-desk.webp";
-import madleenSmall from "@/assets/builds/shots/madleen-small.webp";
-import madleenDesk from "@/assets/builds/shots/madleen-desk.webp";
-import fenzacciSmall from "@/assets/builds/shots/fenzacci-small.webp";
-import fenzacciDesk from "@/assets/builds/shots/fenzacci-desk.webp";
-import vinwearSmall from "@/assets/builds/shots/vinwear-small.webp";
-import vinwearDesk from "@/assets/builds/shots/vinwear-desk.webp";
-import duomadaSmall from "@/assets/builds/shots/duomada-small.webp";
-import duomadaDesk from "@/assets/builds/shots/duomada-desk.webp";
-import uktopSmall from "@/assets/builds/shots/uktop-small.webp";
-import uktopDesk from "@/assets/builds/shots/uktop-desk.webp";
 import type { ReactNode } from "react";
-import Image, { type StaticImageData } from "next/image";
+import Image from "next/image";
 import Link from "next/link";
 import {
   contact,
@@ -23,7 +9,9 @@ import {
   skills,
   stats,
   testimonials,
+  timeline,
 } from "@/app/portfolio-content/site-content";
+import { projectPages } from "@/app/portfolio-content/project-pages";
 import { FAQS } from "@/app/portfolio-content/faqs";
 import ContactForm from "../ContactForm";
 import { waHref } from "../GetInTouch";
@@ -236,27 +224,35 @@ export function CtaEnd({ title = "Let’s build something", grey = "made for you
 }
 
 
-/* Project pictures as cut-out devices, shown on one light gray stage. */
-const SHOTS: Record<string, { small: StaticImageData; desk: StaticImageData }> = {
-  "ZuShap": { small: zushapSmall, desk: zushapDesk },
-  "Sara": { small: saraSmall, desk: saraDesk },
-  "Madleen": { small: madleenSmall, desk: madleenDesk },
-  "Fenzacci": { small: fenzacciSmall, desk: fenzacciDesk },
-  "VIN Wear": { small: vinwearSmall, desk: vinwearDesk },
-  "Duomada": { small: duomadaSmall, desk: duomadaDesk },
-  "UK Top": { small: uktopSmall, desk: uktopDesk },
-};
-
-/** Project picture: tablet and phone first, the desktop screen when the card is hovered or focused. */
+/** Project picture: laptop, tablet and phone on the brand's own colour
+ *  (the look of the campaign videos, 2026-12-27). Made by
+ *  sales-media-library/campaign/v11_clean/src/thumbs.py. */
 export function Shot({ name, alt, sizes }: { name: string; alt: string; sizes: string }) {
-  const s = SHOTS[name];
-  if (!s) return null;
+  const p = projectPages.find((x) => x.name === name);
+  return p ? <Image className="lx-stage" src={p.images.hero} alt={alt} sizes={sizes} placeholder="blur" /> : null;
+}
+
+/** Every project by year, newest first. */
+export function Timeline() {
   return (
-    <span className="lx-shot">
-      <Image className="lx-shot__small" src={s.small} alt={alt} sizes={sizes} />
-      <Image className="lx-shot__desk" src={s.desk} alt="" sizes={sizes} />
-    </span>
+    <div className="lx-tile lx-xp lx-tl">
+      {timeline.map((t) => (
+        <div key={t.period} className="lx-xp__row">
+          <div className="lx-xp__when"><b>{t.period}</b></div>
+          <ul className="lx-tl__list">
+            {t.items.map((w) => (
+              <li key={w.name}>
+                <h3>{w.href ? <Link href={w.href}>{w.name}<span aria-hidden="true"> &#8599;</span></Link> : w.name}</h3>
+                <span className="lx-tl__kind">{w.kind}</span>
+                <p>{w.text}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
   );
 }
+
 /* One light gray stage for every project, so the cards match the services images. */
 export const STAGE = { background: "linear-gradient(135deg, #f0f0f3 0%, #e4e4e8 100%)" };

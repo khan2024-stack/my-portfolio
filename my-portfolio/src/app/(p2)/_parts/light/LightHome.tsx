@@ -9,7 +9,7 @@ import {
   testimonials,
 } from "@/app/portfolio-content/site-content";
 import { projectPages } from "@/app/portfolio-content/project-pages";
-import { CtaEnd, ContactPanel, Pricing, SecHead, Shot, StatsBar, Stars, ratingAvg, stat, STAGE } from "./kit";
+import { CtaEnd, ContactPanel, Pricing, SecHead, Shot, StatsBar, Stars, ratingAvg, STAGE } from "./kit";
 import svcWeb from "@/assets/services/fit/web-platforms-v11.jpg";
 import svcVoice from "@/assets/services/fit/ai-voice-v11.jpg";
 import svcAuto from "@/assets/services/fit/automation-v12.jpg";
@@ -59,12 +59,12 @@ const HOW_I_WORK = [
   { when: "After launch", text: "Updates, fixes, backups and one accountable person to call." },
 ];
 
-/* Tool chips are general skills only. Never tie a tool to a project, so a build can't be copied from the page. */
+/* What years of building bring (owner, 2026-12-27). Tools are general skills only: never tie a tool to a project. */
 const WHY = [
-  { title: "Backend", text: "APIs, data and auth that hold up under real traffic.", tools: ["Django", "FastAPI", "Node.js"] },
-  { title: "Frontend", text: "Custom interfaces, from design file to production.", tools: ["React", "Next.js", "TypeScript"] },
-  { title: "AI & Voice", text: "Voice and chat agents that handle calls in English and Gulf Arabic.", tools: ["Deepgram", "Twilio", "Pinecone"] },
-  { title: "DevOps", text: `Containers, CI/CD and cloud hosting. Deployments ${stat("Faster deployments").value}% faster after one rollout.`, tools: ["Cloud Run", "Docker", "Nginx"] },
+  { title: "Full business flow", text: "From the first click to the order, the payment, the delivery and the daily report. Every step is planned before any code.", tools: ["Storefront", "Payments", "Admin", "Reports"] },
+  { title: "Efficient architecture", text: "Database, APIs and hosting designed together, so the system stays fast and is easy to extend.", tools: ["PostgreSQL", "Django", "FastAPI", "Node.js"] },
+  { title: "Strong technology", text: "The right tool for each part, including AI voice where it helps, chosen from experience.", tools: ["React", "Next.js", "TypeScript", "Voice AI"] },
+  { title: "Built from scratch", text: "Your brand, your rules and your goals decide what gets built.", tools: ["Your design", "Your data", "Your goals"] },
 ];
 
 const gold = awards.find((a) => a.title === "Gold medalist");
@@ -188,9 +188,9 @@ export default function LightHome() {
 
       {/* ── Why ── */}
       <section className="lx-sec lx-start lx-wrap" id="why">
-        <SecHead title="Why work with me" />
+        <SecHead title="A page is easy. The business behind it is not." />
         <div className="lx-whyp">
-          <p className="lx-whyp__top">One engineer for backend, frontend, AI and infrastructure, so decisions are fast and nothing falls between teams.</p>
+          <p className="lx-whyp__top">Today anyone can generate a page in an afternoon. Orders, stock, payments and staff that work every day take years to understand. I have been building them since 2017.</p>
           {WHY.map((w) => (
             <div key={w.title}>
               <h3>{w.title}</h3>
