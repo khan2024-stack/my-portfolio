@@ -3,9 +3,9 @@
  *  anchors on one scrolling page. */
 export const P2_NAV = [
   { href: "/", label: "Home" },
-  { href: "/about", label: "About" },
-  { href: "/services", label: "Services" },
   { href: "/work", label: "Work" },
+  { href: "/services", label: "Services" },
   { href: "/resume", label: "Resume" },
+  { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
 ] as const;

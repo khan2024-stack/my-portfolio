@@ -350,3 +350,51 @@ html body .p2 .lx #work .lx-wk:focus-visible .lx-shot__desk, html body .p2 .lx #
 /* Touch screens have no hover: only the phone and tablet picture is loaded. */
 @media (hover: none) { html body .p2 .lx #work .lx-shot .lx-shot__desk { display: none; } }
 @media (prefers-reduced-motion: reduce) { html body .p2 .lx #work .lx-shot img { transition: none; } }
+
+/* Contact page on a phone or tablet: the form comes first, the quick facts after it (owner, 2026-12-22). */
+@media (max-width: 1000px) {
+  html body .p2 .lx .lx-start .lx-ct.is-compact .lx-ct__form { order: -1; border-top: 0; border-bottom: 1px solid #e2e2e7; }
+}
+/* Work cards on a phone: a taller frame so the tablet and phone pictures are bigger. */
+@media (max-width: 680px) {
+  html body .p2 .lx #work .lx-wk__im, html body .p2 .lx #work .lx-feat__im { aspect-ratio: 4 / 3 !important; height: auto !important; }
+}
+
+/* Project page top picture: straight devices with even space around them, on a plain light stage (owner, 2026-12-22). */
+html body .p2 .pjc .pjc-stage { padding: 56px 24px 24px; background: linear-gradient(180deg, #f3f3f6, #e7e7eb); }
+html body .p2 .pjc .pjc-stage::before, html body .p2 .pjc .pjc-stage::after { content: none; }
+html body .p2 .pjc .pjc-stage img { width: min(100%, 1400px, calc((100svh - 190px) * 1.949)); min-width: min(100%, 820px); }
+@media (max-width: 760px) {
+  html body .p2 .pjc .pjc-stage { padding: 60px 16px 14px; }
+  html body .p2 .pjc .pjc-stage img { width: 100%; min-width: 0; }
+}
+
+/* Small-detail pass (owner, 2026-12-27): readable greys, bigger tap areas on phones, shorter lines. */
+html body .p2, html body .p2 .lx, html body .p2 .pjc { --lx-soft: #86868b; }
+html body .p2 .lx .lx-u { color: #86868b; }
+html body .p2 .lx .lx-note { color: #6e6e73 !important; }
+html body .p2 .lx .lx-stars { font-size: 12px; }
+html body .p2 .lx .lx-faq details p { max-width: 640px; }
+.lx-vh { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+@media (max-width: 760px) {
+  html body .p2 .pjc .pjc-line { color: #6e6e73; }
+}
+@media (max-width: 1000px) {
+  /* A finger needs about 44px: the text stays where it is, the tap area grows around it. */
+  html body .p2 .lx .lx-sh3 > a.lx-btn--w { position: relative; }
+  html body .p2 .lx .lx-sh3 > a.lx-btn--w::after { content: ""; position: absolute; inset: -13px -6px; }
+  html body .p2 .p2-mmenu__links a { min-width: 44px; justify-content: center; }
+  html body .p2 .p2-bar .p2-logo { min-height: 44px; }
+}
+
+/* Project pages use the same corners and thin borders as the rest of the site. */
+html body .p2 .pjc .pjc-view img { border-radius: 6px !important; border: 1px solid #d2d2d8; }
+html body .p2 .pjc .pj-back { border-radius: 6px; border: 1px solid #d2d2d8; box-shadow: none; }
+html body .p2 .pjc .pjc-talk { border-radius: 6px; border: 1px solid #d2d2d8; }
+html body .p2 .pjc .pjc-steps { border-radius: 6px; border: 1px solid #d2d2d8; background: #f0f0f3; }
+html body .p2 .pjc .pjc-steps__ic { border-radius: 6px; border: 1px solid #e2e2e7; }
+/* One order on a phone: no heavy lines between the steps, the step names carry the progress. */
+@media (max-width: 680px) { .lv-ord__steps button::before { content: none; } }
+/* Keyboard skip link in the site's own colours. */
+html body .p2-skip, html body .p2 .p2-skip { background: #1d1d1f; color: #fff; border-radius: 6px; }
+html body .p2-skip:focus { outline: 2px solid #1d1d1f; outline-offset: 3px; }

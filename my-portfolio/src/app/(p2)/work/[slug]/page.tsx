@@ -32,11 +32,11 @@ const NEXT_STEPS = [
   { icon: ICON.rocket, title: "We launch", text: "With support while everything settles." },
 ];
 
-/* Home page of each store, scrolling inside a screen. Madleen and Fenzacci use their tablet screens. */
+/* Home page of each store, scrolling inside a screen. Fenzacci uses its tablet screen. */
 const SCROLL = {
   zushap: { image: zushapScroll, device: "monitor" },
   vinwear: { image: vinwearScroll, device: "monitor" },
-  madleen: { image: madleenScroll, device: "tablet" },
+  madleen: { image: madleenScroll, device: "monitor" },
   fenzacci: { image: fenzacciScroll, device: "tablet" },
 } as const;
 

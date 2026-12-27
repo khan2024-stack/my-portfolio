@@ -115,7 +115,7 @@ export default function LightHome() {
       <section className="lx-sec lx-start lx-wrap" id="work">
         <SecHead title="Selected work" href="/work" cta="See all work" />
         <article className="lx-tile lx-feat">
-          <Link className="lx-feat__im" href="/work/zushap" style={STAGE}>
+          <Link className="lx-feat__im" href="/work/zushap" style={STAGE} aria-label="Open the ZuShap project">
             <Shot name="ZuShap" alt={zushap.heroAlt ?? "ZuShap on a laptop, tablet and phone"} sizes="(max-width: 1000px) 100vw, 800px" />
           </Link>
           <div className="lx-feat__bd">

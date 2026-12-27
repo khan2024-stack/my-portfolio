@@ -28,6 +28,7 @@ export default function P2Work() {
       />
 
       <section className="lx-wrap lx-after-ph" id="work">
+        <h2 className="lx-vh">Projects</h2>
         <div className="lx-wg">
           {projects.map((w, i) => (
             <Link key={w.title} className="lx-tile lx-wk" href={w.href ?? "/work"}>
