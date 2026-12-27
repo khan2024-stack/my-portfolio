@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
-import { pageMeta } from "@/app/portfolio-content/seo";
+import { breadcrumbJsonLd, pageMeta } from "@/app/portfolio-content/seo";
+import JsonLd from "../_parts/JsonLd";
 import { processSteps, services } from "@/app/portfolio-content/site-content";
 import svcWeb from "@/assets/services/fit/web-platforms-v11.jpg";
 import svcVoice from "@/assets/services/fit/ai-voice-v11.jpg";
@@ -60,6 +61,7 @@ const CARD: Record<string, { text: string; points: string[] }> = {
 export default function P2Services() {
   return (
     <div className="lx">
+      <JsonLd data={breadcrumbJsonLd([{ name: "Services", path: "/services" }])} />
       <PageHead
         title="Four things,"
         grey="done properly."

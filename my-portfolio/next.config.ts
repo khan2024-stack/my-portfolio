@@ -4,6 +4,27 @@ const nextConfig: NextConfig = {
   /* Lets a check build go to its own folder (NEXT_DIST_DIR=.next-verify)
      so it never overwrites the .next folder a running dev server uses. */
   distDir: process.env.NEXT_DIST_DIR || ".next",
+  /* Does not tell visitors which framework runs the site. */
+  poweredByHeader: false,
+  /* Safety headers on every response: no guessing of file types, the site
+     cannot be shown inside another site's frame, other sites only see the
+     domain they came from, and the page never asks for camera, microphone
+     or location. (Vercel adds the HTTPS-only header itself.) */
+  async headers() {
+    return [
+      {
+        source: "/:path*",
+        headers: [
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "X-Frame-Options", value: "SAMEORIGIN" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
+        ],
+      },
+      /* The form endpoint is never a page: keep it out of search results. */
+      { source: "/api/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex" }] },
+    ];
+  },
   /**
    * The site used to be four separate pages under /page/*. They are now
    * five sections on one page, so those URLs redirect to the matching

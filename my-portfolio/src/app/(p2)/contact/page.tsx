@@ -3,7 +3,8 @@ import type { IconType } from "react-icons";
 import { FiArrowUpRight, FiMail } from "react-icons/fi";
 import { FaLinkedinIn, FaWhatsapp } from "react-icons/fa";
 import { FaXTwitter } from "react-icons/fa6";
-import { pageMeta } from "@/app/portfolio-content/seo";
+import { breadcrumbJsonLd, pageMeta } from "@/app/portfolio-content/seo";
+import JsonLd from "../_parts/JsonLd";
 import { FAQS } from "@/app/portfolio-content/faqs";
 import { contact, socials } from "@/app/portfolio-content/site-content";
 import { waHref } from "../_parts/GetInTouch";
@@ -39,6 +40,7 @@ export default function P2Contact() {
   ];
   return (
     <div className="lx">
+      <JsonLd data={breadcrumbJsonLd([{ name: "Contact", path: "/contact" }])} />
       {/* The questions and answers, in the form search engines and AI
           assistants read. Same list as the FAQ block below. */}
       <script

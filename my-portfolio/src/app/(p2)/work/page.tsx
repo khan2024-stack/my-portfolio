@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { pageMeta } from "@/app/portfolio-content/seo";
+import { breadcrumbJsonLd, itemListJsonLd, pageMeta } from "@/app/portfolio-content/seo";
+import JsonLd from "../_parts/JsonLd";
 import { earlierWork, projects } from "@/app/portfolio-content/site-content";
 import { STAGE, Chips, CtaEnd, FaqList, PageHead, SecHead, Shot } from "../_parts/light/kit";
 
@@ -20,6 +21,7 @@ export const metadata: Metadata = {
 export default function P2Work() {
   return (
     <div className="lx">
+      <JsonLd data={[breadcrumbJsonLd([{ name: "Work", path: "/work" }]), itemListJsonLd("Projects", projects.flatMap((p) => (p.href ? [{ name: p.title, path: p.href }] : [])))]} />
       <PageHead
         title="Real builds,"
         grey="ready to look through."

@@ -12,7 +12,7 @@
 import type { Metadata } from "next";
 import type { StaticImageData } from "next/image";
 import shareCard from "@/app/(p2)/opengraph-image.jpg";
-import { awards, contact, education, identity, socials } from "./site-content";
+import { awards, contact, education, identity, services, socials } from "./site-content";
 import { SITE_URL } from "./site-url";
 
 /** The name people search for, matching the domain and the LinkedIn handle. */
@@ -66,6 +66,25 @@ export const SITE_TITLE = `${identity.fullName} (${BRAND}) | ${identity.role}`;
 export const SITE_DESCRIPTION =
   "Muhammad Sajjad (Sajjad AI Eng) is a full stack and AI engineer in Peshawar, Pakistan, building software since 2017. E-commerce platforms, AI voice agents and automation for clients in the UAE, UK and USA. Available for freelance projects.";
 
+/** The short text under the link in search results. Search engines cut it
+ *  at about 160 characters, so this is written to fit. */
+export const SITE_META_DESCRIPTION =
+  "Muhammad Sajjad (Sajjad AI Eng): full stack and AI engineer in Peshawar. Online stores, AI voice agents and automation for clients in the UAE, UK and USA.";
+
+/** Keeps a search description inside the length search engines show:
+ *  whole sentences while they fit, otherwise whole words and "…". */
+export function clipDescription(text: string, max = 160): string {
+  const t = text.replace(/\s+/g, " ").trim();
+  if (t.length <= max) return t;
+  let out = "";
+  for (const sentence of t.match(/[^.!?]+[.!?]+(\s|$)/g) ?? []) {
+    if ((out + sentence).trim().length > max) break;
+    out += sentence;
+  }
+  if (out.trim().length >= 80) return out.trim();
+  return `${t.slice(0, max - 1).replace(/\s+\S*$/, "").replace(/[,;:]$/, "")}…`;
+}
+
 /** Metadata for one page: its own title, description, address and the
  *  matching social-share card (without this every page shared the home
  *  page's card title). */
@@ -81,6 +100,7 @@ export function pageMeta({
   /** The picture shown when the page is shared; the site card by default. */
   image?: StaticImageData;
 }): Metadata {
+  description = clipDescription(description);
   const full = `${title} | ${identity.fullName}`;
   const images = [{ url: image.src, width: image.width, height: image.height, alt: full }];
   return {
@@ -184,6 +204,15 @@ export const siteJsonLd = {
         addressCountry: "PK",
       },
       areaServed: ["AE", "GB", "US", "PK"],
+      /* The four services, from the same list the Services page shows. */
+      hasOfferCatalog: {
+        "@type": "OfferCatalog",
+        name: "Services",
+        itemListElement: services.map((s) => ({
+          "@type": "Offer",
+          itemOffered: { "@type": "Service", name: s.title, description: s.body, provider: { "@id": PERSON_ID } },
+        })),
+      },
     },
   ],
 };
@@ -198,6 +227,22 @@ export function breadcrumbJsonLd(trail: { name: string; path: string }[]) {
       position: i + 1,
       name: t.name,
       item: `${SITE_URL}${t.path}`,
+    })),
+  };
+}
+
+/** A list of pages (the projects on /work) in the form search engines read. */
+export function itemListJsonLd(name: string, items: { name: string; path: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name,
+    numberOfItems: items.length,
+    itemListElement: items.map((t, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: t.name,
+      url: `${SITE_URL}${t.path}`,
     })),
   };
 }

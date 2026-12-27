@@ -5,6 +5,7 @@ import localFont from "next/font/local";
 import Image, { getImageProps } from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import JsonLd from "../../_parts/JsonLd";
 import { contact } from "@/app/portfolio-content/site-content";
 import { projectPages } from "@/app/portfolio-content/project-pages";
 import { PERSON_ID, breadcrumbJsonLd, pageMeta } from "@/app/portfolio-content/seo";
@@ -112,10 +113,7 @@ export default async function ProjectPage({ params }: Props) {
 
   return (
     <article className={`pj pjc ${display.variable} ${serif.variable}`} style={style}>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(projectJsonLd(p)) }}
-      />
+      <JsonLd data={projectJsonLd(p)} />
 
       <div className="pjc-stage">
         <Link className="pj-back" href="/work">

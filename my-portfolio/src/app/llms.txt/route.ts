@@ -60,10 +60,10 @@ export function GET() {
     ...FAQS.flatMap((f) => [`### ${f.q}`, f.a, ""]),
     "## Pages",
     `- [Home](${SITE_URL}/)`,
-    `- [About](${SITE_URL}/about)`,
-    `- [Services](${SITE_URL}/services)`,
     `- [Work](${SITE_URL}/work)`,
+    `- [Services](${SITE_URL}/services)`,
     `- [Resume](${SITE_URL}/resume)`,
+    `- [About](${SITE_URL}/about)`,
     `- [Contact](${SITE_URL}/contact)`,
     "",
   ];

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { pageMeta } from "@/app/portfolio-content/seo";
+import { breadcrumbJsonLd, pageMeta } from "@/app/portfolio-content/seo";
+import JsonLd from "../_parts/JsonLd";
 import { awards, education, experience } from "@/app/portfolio-content/site-content";
 import { CtaEnd, PageHead, SecHead, SkillsGrid } from "../_parts/light/kit";
 
@@ -22,6 +23,7 @@ const WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "e
 export default function P2Resume() {
   return (
     <div className="lx">
+      <JsonLd data={breadcrumbJsonLd([{ name: "Resume", path: "/resume" }])} />
       <PageHead
         title="Since 2017,"
         grey={`${WORDS[experience.length] ?? experience.length} roles, one straight line.`}

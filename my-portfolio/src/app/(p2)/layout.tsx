@@ -18,7 +18,8 @@ import localFont from "next/font/local";
 
 import { SITE_URL } from "@/app/portfolio-content/site-url";
 import { identity } from "@/app/portfolio-content/site-content";
-import { BRAND, KEYWORDS, SITE_DESCRIPTION, SITE_TITLE, siteJsonLd } from "@/app/portfolio-content/seo";
+import { BRAND, KEYWORDS, SITE_META_DESCRIPTION, SITE_TITLE, siteJsonLd } from "@/app/portfolio-content/seo";
+import JsonLd from "./_parts/JsonLd";
 import P2Header from "./_parts/Header";
 import P2Footer from "./_parts/Footer";
 import WhatsAppFab from "./_parts/WhatsAppFab";
@@ -63,7 +64,7 @@ export const metadata: Metadata = {
     default: SITE_TITLE,
     template: `%s | ${identity.fullName}`,
   },
-  description: SITE_DESCRIPTION,
+  description: SITE_META_DESCRIPTION,
   applicationName: BRAND,
   keywords: KEYWORDS,
   authors: [{ name: identity.fullName, url: SITE_URL }],
@@ -77,7 +78,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: SITE_TITLE,
-    description: SITE_DESCRIPTION,
+    description: SITE_META_DESCRIPTION,
     url: "/",
     siteName: `${identity.fullName} · ${BRAND}`,
     type: "profile",
@@ -85,7 +86,7 @@ export const metadata: Metadata = {
     lastName: "Sajjad",
     locale: "en_US",
   },
-  twitter: { card: "summary_large_image", title: SITE_TITLE, description: SITE_DESCRIPTION },
+  twitter: { card: "summary_large_image", title: SITE_TITLE, description: SITE_META_DESCRIPTION },
 };
 
 export default function P2RootLayout({
@@ -97,10 +98,7 @@ export default function P2RootLayout({
         <a className="p2-skip" href="#main">
           Skip to content
         </a>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(siteJsonLd) }}
-        />
+        <JsonLd data={siteJsonLd} />
         <div className="p2">
           <P2Header />
           <main id="main" tabIndex={-1}>
