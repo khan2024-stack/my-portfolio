@@ -21,8 +21,8 @@ import "./project-page.css";
 
 /* These pages carry the look of the selling images, not the site's own
    headings, so each project reads as its own piece of work. */
-const display = localFont({ src: "../../../../assets/fonts/bricolage-grotesque.woff2", variable: "--pj-display", weight: "500 700", display: "swap" });
-const serif = localFont({ src: "../../../../assets/fonts/instrument-serif-italic.woff2", variable: "--pj-serif", weight: "400", style: "italic", display: "swap" });
+const display = localFont({ src: "../../../../assets/fonts/bricolage-grotesque.woff2", variable: "--pj-display", weight: "500 700", display: "swap", preload: false });
+const serif = localFont({ src: "../../../../assets/fonts/instrument-serif-italic.woff2", variable: "--pj-serif", weight: "400", style: "italic", display: "swap", preload: false });
 
 /* Closing card on every project page (the "next project" link was removed,
    owner, 2026-12-14). Same promises as the process steps on Services. */

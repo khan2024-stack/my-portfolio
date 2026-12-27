@@ -32,17 +32,19 @@ import "./theme-light.css"; // light black-and-white design (2026-12-07); remove
 import "./home-hero.css";
 import "./live.css"; // Home header on desktop (2026-12-21)
 
-/* Their pair, confirmed on the rendered page: Space Grotesk carries
+/* Only the three fonts the pages really show (Space Grotesk, Inter, DM Sans)
+   are downloaded ahead of time; the older four load only if something uses them.
+   Their pair, confirmed on the rendered page: Space Grotesk carries
    every heading at weight 500 (medium, not bold — the H1 computed
    font-weight: 500 at 64px), Inter carries body copy and the nav at
    16px weight 600. */
-const p2Display = localFont({ src: "../../assets/fonts/bricolage-grotesque.woff2", variable: "--p2-display", weight: "500 700", display: "swap" });
-const tGeist = localFont({ src: "../../assets/fonts/geist.woff2", variable: "--t-geist", weight: "400 700", display: "swap" });
+const p2Display = localFont({ src: "../../assets/fonts/bricolage-grotesque.woff2", variable: "--p2-display", weight: "500 700", display: "swap", preload: false });
+const tGeist = localFont({ src: "../../assets/fonts/geist.woff2", variable: "--t-geist", weight: "400 700", display: "swap", preload: false });
 /* The site fonts (chosen 2026-11-17): Space Grotesk for headings and titles, DM Sans for text. */
 const fGrotesk = localFont({ src: "../../assets/fonts/space-grotesk.woff2", variable: "--f-grotesk", weight: "500 600", display: "swap" });
 const fDmSans = localFont({ src: "../../assets/fonts/dm-sans.woff2", variable: "--f-dmsans", weight: "400 600", display: "swap" });
-const tGeistMono = localFont({ src: "../../assets/fonts/geist-mono.woff2", variable: "--t-geist-mono", weight: "400 500", display: "swap" });
-const p2Serif = localFont({ src: "../../assets/fonts/instrument-serif-italic.woff2", variable: "--p2-serif-face", weight: "400", style: "italic", display: "swap" });
+const tGeistMono = localFont({ src: "../../assets/fonts/geist-mono.woff2", variable: "--t-geist-mono", weight: "400 500", display: "swap", preload: false });
+const p2Serif = localFont({ src: "../../assets/fonts/instrument-serif-italic.woff2", variable: "--p2-serif-face", weight: "400", style: "italic", display: "swap", preload: false });
 const p2Body = localFont({ src: "../../assets/fonts/inter.woff2", variable: "--p2-body", weight: "400 600", display: "swap" });
 
 /* Tints the phone browser's address bar to match the header. */
