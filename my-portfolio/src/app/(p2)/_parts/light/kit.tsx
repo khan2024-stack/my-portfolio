@@ -15,6 +15,11 @@ import { projectPages } from "@/app/portfolio-content/project-pages";
 import { FAQS } from "@/app/portfolio-content/faqs";
 import ContactForm from "../ContactForm";
 import { waHref } from "../GetInTouch";
+import homes from "@/assets/builds/stage/homes.webp";
+import hotel from "@/assets/builds/stage/hotel.webp";
+import clinic from "@/assets/builds/stage/clinic.webp";
+import repairs from "@/assets/builds/stage/repairs.webp";
+import tickets from "@/assets/builds/stage/tickets.webp";
 
 /**
  * Shared pieces of the light design (2026-12-07), used by the home page
@@ -230,6 +235,39 @@ export function CtaEnd({ title = "Let’s build something", grey = "made for you
 export function Shot({ name, alt, sizes }: { name: string; alt: string; sizes: string }) {
   const p = projectPages.find((x) => x.name === name);
   return p ? <Image className="lx-stage" src={p.images.hero} alt={alt} sizes={sizes} placeholder="blur" /> : null;
+}
+
+/* Sample designs for businesses without a finished project yet, in the look of
+   the campaign (2026-12-30). They are not client work, so every card says
+   "Sample design". Made by sales-media-library/campaign/v15_looks/src/web.py. */
+const SAMPLES = [
+  { name: "Real estate", text: "Search homes, see every room and book a visit.", image: homes, says: "Love at first scroll" },
+  { name: "Hotels", text: "Rooms, dates and a booking on one screen.", image: hotel, says: "Shhh. Do not disturb. Your website is taking bookings" },
+  { name: "Clinics", text: "Patients pick a doctor and a time that suits them.", image: clinic, says: "Still on hold? Just pick a time" },
+  { name: "Home services", text: "Pick the job, pick a time, see who is coming.", image: repairs, says: "Broken? Booked" },
+  { name: "Events", text: "What is on, and a ticket in a few taps.", image: tickets, says: "Full house. Pick, pay, walk in" },
+];
+
+export function SampleGrid() {
+  return (
+    <div className="lx-wg">
+      {SAMPLES.map((s) => (
+        <Link key={s.name} className="lx-tile lx-wk" href="/contact">
+          <span className="lx-wk__im"><Image className="lx-stage" src={s.image} alt={`${s.says}. Sample ${s.name.toLowerCase()} website on a phone`} sizes="(max-width: 680px) 95vw, (max-width: 1000px) 48vw, 400px" placeholder="blur" /></span>
+          <div className="lx-wk__bd">
+            <span className="lx-eb">Sample design</span>
+            <div className="lx-wk__tt"><h3>{s.name}</h3></div>
+            <p>{s.text}</p>
+          </div>
+        </Link>
+      ))}
+      <Link className="lx-tile lx-wk lx-yours" href="/contact">
+        <h3>Next one: yours.</h3>
+        <p>Another kind of business? Tell me how it works, and I will plan it around you.</p>
+        <span className="lx-btn">Start your project</span>
+      </Link>
+    </div>
+  );
 }
 
 /** Every project by year, newest first. */

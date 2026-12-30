@@ -1171,5 +1171,11 @@ html body .p2 .lx .lx-yours h3 { font-size: 28px !important; color: #fff; }
 html body .p2 .lx .lx-yours p { flex: none; color: rgba(255,255,255,.88); margin: 10px 0 22px !important; }
 html body .p2 .lx .lx-yours .lx-btn, html body .p2 .lx .lx-yours:hover .lx-btn { background: #fff !important; color: #1d1d1f !important; }
 html body .p2 .lx #samples .lx-wk__im { margin: 0; border-radius: 0; }
+/* Phone: sample designs swipe like the project cards (2026-12-30). */
+@media (max-width: 680px) {
+  html body .p2 .lx #samples .lx-wg { display: flex !important; gap: 12px !important; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; margin-inline: calc(50% - 50vw); padding: 4px calc(50vw - 50%) 12px; scroll-padding-inline: 16px; }
+  html body .p2 .lx #samples .lx-wg::-webkit-scrollbar { display: none; }
+  html body .p2 .lx #samples .lx-wg > * { flex: 0 0 84%; scroll-snap-align: start; }
+}
 @media (max-width: 760px) { .lx-tl__list { grid-template-columns: 1fr; gap: 22px; } }
 @media (max-width: 1000px) { html body .p2 .lx section#work .lx-wk .lx-wk__im, html body .p2 .lx section#work .lx-feat .lx-feat__im { aspect-ratio: 5 / 3 !important; height: auto !important; min-height: 0 !important; } }

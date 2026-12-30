@@ -9,7 +9,7 @@ import {
   testimonials,
 } from "@/app/portfolio-content/site-content";
 import { projectPages } from "@/app/portfolio-content/project-pages";
-import { CtaEnd, ContactPanel, Pricing, SecHead, Shot, StatsBar, Stars, ratingAvg, STAGE } from "./kit";
+import { CtaEnd, ContactPanel, Pricing, SampleGrid, SecHead, Shot, StatsBar, Stars, ratingAvg, STAGE } from "./kit";
 import svcWeb from "@/assets/services/fit/web-platforms-v11.jpg";
 import svcVoice from "@/assets/services/fit/ai-voice-v11.jpg";
 import svcAuto from "@/assets/services/fit/automation-v12.jpg";
@@ -20,7 +20,7 @@ import svcCare from "@/assets/services/fit/management-v11.jpg";
  *
  * Light grey page, white rounded tiles, black text, no dark bands.
  * One 1200px grid with a 16px gap; every row of tiles is equal height.
- * Order: hero · work · about · services · why · pricing · reviews ·
+ * Order: hero · work · sample designs · about · services · why · pricing · reviews ·
  * contact · closing line. Styles: theme-light.css (`.lx` prefix).
  * The previous design is on branch backup/2026-12-07-solid-black-design.
  */
@@ -121,7 +121,7 @@ export default function LightHome() {
           <div className="lx-feat__bd">
             <span className="lx-pill"><span aria-hidden="true">&#9733;</span> Featured project</span>
             <h3>{zushap.name}</h3>
-            <p>Our own store platform, launched under your brand in days.</p>
+            <p>Your shop never closes. Our own store platform, launched under your brand in days.</p>
             <div className="lx-figs">
               <div><b>{store.price ?? "Custom"}</b><span>{store.price ? store.note.toLowerCase() : "price for your store"}</span></div>
               <div><b>3 months</b><span>free support</span></div>
@@ -141,6 +141,12 @@ export default function LightHome() {
             </Link>
           ))}
         </div>
+      </section>
+
+      {/* ── Sample designs ── */}
+      <section className="lx-sec lx-start lx-wrap" id="samples">
+        <SecHead title="What’s your business?" text="Sample designs, not client work. Pick the closest one, and I will plan yours around how you work." />
+        <SampleGrid />
       </section>
 
       {/* ── About ── */}
